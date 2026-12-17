@@ -1,6 +1,5 @@
 import os
 import pandas as pd
-import numpy as np
 
 def clean_country_name(val):
     if pd.isna(val):
@@ -18,7 +17,6 @@ def clean_country_name(val):
 
 def process_survey_data(filepath="data/survey_responses.csv"):
     df = pd.read_csv(filepath)
-    # Standardize column names
     col_mapping = {
         df.columns[1]: "country",
         df.columns[2]: "age_group",
@@ -36,42 +34,30 @@ def process_survey_data(filepath="data/survey_responses.csv"):
     df["cultural_influence_score"] = pd.to_numeric(df["cultural_influence_score"], errors="coerce").fillna(3)
     return df
 
-def generate_macro_benchmark(filepath="data/global_streaming_data.csv"):
-    """Génère le dataset macro sur 10 pays pour compléter l'analyse."""
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    countries = [
-        "France", "Denmark", "South Korea", "China", "United States", 
-        "Japan", "United Kingdom", "Spain", "Brazil", "Germany"
-    ]
-    data = []
-    np.random.seed(42)
-    for c in countries:
-        action = np.random.randint(15, 35)
-        comedy = np.random.randint(10, 30)
-        drama = np.random.randint(15, 35)
-        scifi = np.random.randint(10, 25)
-        anime = np.random.randint(5, 30) if c in ["Japan", "France", "Denmark"] else np.random.randint(2, 12)
-        weekly_hours = np.random.uniform(5.5, 12.0)
-        foreign_share = np.random.randint(60, 95) if c not in ["United States"] else np.random.randint(20, 40)
-        
-        data.append({
-            "country": c,
-            "action_pct": action,
-            "comedy_pct": comedy,
-            "drama_pct": drama,
-            "scifi_pct": scifi,
-            "anime_pct": anime,
-            "avg_weekly_hours": round(weekly_hours, 1),
-            "foreign_content_share_pct": foreign_share,
-            "primary_export_genre": "Drama/Thriller" if c == "South Korea" else ("Anime" if c == "Japan" else "Blockbuster")
-        })
-    df_macro = pd.DataFrame(data)
-    df_macro.to_csv(filepath, index=False)
-    print(f"Generated macro benchmark dataset at {filepath}")
-    return df_macro
+def process_official_netflix_data(filepath="data/all-weeks-countries.csv"):
+    if not os.path.exists(filepath):
+        print(f"File not found: {filepath}")
+        return None
+
+    sep = "\t" if filepath.endswith(".tsv") else ","
+    try:
+        df_netflix = pd.read_csv(filepath, sep=sep, encoding="utf-8")
+    except UnicodeDecodeError:
+        df_netflix = pd.read_csv(filepath, sep=sep, encoding="latin-1")
+
+    df_netflix.columns = [c.strip().lower() for c in df_netflix.columns]
+    
+    df_filtered = df_netflix[df_netflix["country_name"].notna()].copy()
+    
+    summary = df_filtered.groupby(["country_name", "category", "show_title"]).agg(
+        weeks_in_top10=("cumulative_weeks_in_top_10", "max"),
+        best_rank=("weekly_rank", "min")
+    ).reset_index()
+    
+    summary.to_csv("data/netflix_country_summary.csv", index=False)
+    print("Official Netflix data processed for all countries successfully.")
+    return summary
 
 if __name__ == "__main__":
-    survey_df = process_survey_data()
-    print("Survey data cleaned successfully:")
-    print(survey_df[["country", "watch_hours_category", "cultural_influence_score"]].head())
-    generate_macro_benchmark()
+    process_survey_data()
+    process_official_netflix_data()
