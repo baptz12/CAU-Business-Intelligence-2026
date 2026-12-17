@@ -139,20 +139,30 @@ with tab2:
                 ]
             }
         ))
-        fig_gauge.update_layout(height=280, margin=dict(l=20, r=20, t=40, b=20))
+        fig_gauge.update_layout(height=280, margin=dict(l=45, r=45, t=50, b=20))
         st.plotly_chart(fig_gauge, use_container_width=True)
         
     with col_vis2:
         st.markdown(f"Top 10 Shared Hits Comparison (Weeks in Top 10 in {c1} vs {c2}):")
+        if c1 == c2:
+            st.info(f"You selected **{c1}** for both markets. Pick two different countries to compare bilateral taste overlap.")
         if shared_shows:
-            top_shared_names = df1[df1["show_title"].isin(shared_shows)].sort_values(by="weeks_in_top10", ascending=False)["show_title"].head(10).tolist()
+            top_shared_names = (
+                df1[df1["show_title"].isin(shared_shows)]
+                .groupby("show_title", as_index=False)["weeks_in_top10"]
+                .max()
+                .sort_values(by="weeks_in_top10", ascending=False)["show_title"]
+                .head(10)
+                .tolist()
+            )
             
             comp_data = []
             for t in top_shared_names:
-                w1 = df1[df1["show_title"] == t]["weeks_in_top10"].values[0] if not df1[df1["show_title"] == t].empty else 0
-                w2 = df2[df2["show_title"] == t]["weeks_in_top10"].values[0] if not df2[df2["show_title"] == t].empty else 0
+                w1 = df1[df1["show_title"] == t]["weeks_in_top10"].max()
                 comp_data.append({"Title": t, "Weeks": w1, "Country": c1})
-                comp_data.append({"Title": t, "Weeks": w2, "Country": c2})
+                if c1 != c2:
+                    w2 = df2[df2["show_title"] == t]["weeks_in_top10"].max()
+                    comp_data.append({"Title": t, "Weeks": w2, "Country": c2})
                 
             comp_df = pd.DataFrame(comp_data)
             
@@ -171,31 +181,164 @@ with tab2:
         else:
             st.info("No common titles found between these two countries in the Top 10 records.")
 
+def _count_multiselect(series, label_map=None, split_commas=False):
+    """Count occurrences in a semicolon-delimited survey column."""
+    tokens = series.dropna().astype(str).str.split(";").explode().str.strip()
+    if label_map:
+        tokens = tokens.replace(label_map)
+    if split_commas:
+        tokens = tokens.str.split(",").explode().str.strip()
+        if label_map:
+            tokens = tokens.replace(label_map)
+    tokens = tokens[tokens != ""]
+    return tokens.value_counts().sort_values(ascending=True)
+
 with tab3:
     st.subheader("Field Survey Ground Truth (Chung-Ang University Sample)")
-    st.write("Explains how international students discover and consume foreign streaming content.")
-    
-    col_s1, col_s2 = st.columns(2)
-    with col_s1:
-        disc_counts = survey_df["discovery_channel"].str.split(";").explode().value_counts()
-        fig_disc = px.bar(
-            x=disc_counts.values,
-            y=disc_counts.index,
-            orientation="h",
-            title="Discovery Channels for Foreign Content",
-            labels={"x": "Count", "y": "Channel"},
-            color_discrete_sequence=["#2563eb"]
+    st.write("Empirical insights into how international students discover, consume, and engage with foreign streaming content.")
+
+    survey_countries = sorted(survey_df["country"].unique())
+    selected_survey_countries = st.multiselect(
+        "Filter by Respondent Nationality:",
+        options=survey_countries,
+        default=survey_countries
+    )
+    filtered_survey = survey_df[survey_df["country"].isin(selected_survey_countries)] if selected_survey_countries else survey_df.iloc[0:0]
+
+    total_resp = len(filtered_survey)
+    unique_nations = filtered_survey["country"].nunique() if total_resp > 0 else 0
+    avg_influence = round(filtered_survey["cultural_influence_score"].mean(), 1) if total_resp > 0 else 0.0
+    orig_lang_pct = round(
+        (filtered_survey["subtitle_preference"].astype(str).str.contains("Original language", case=False, na=False).sum() / total_resp) * 100, 1
+    ) if total_resp > 0 else 0.0
+
+    sm1, sm2, sm3, sm4 = st.columns(4)
+    sm1.metric("Respondents", total_resp)
+    sm2.metric("Nationalities Represented", unique_nations)
+    sm3.metric("Avg Cultural Influence", f"{avg_influence} / 5")
+    sm4.metric("Original Language Share", f"{orig_lang_pct}%")
+
+    if total_resp == 0:
+        st.info("Select at least one nationality above to view survey insights.")
+    else:
+        platform_labels = {
+            "YouTube (for shows / series)": "YouTube",
+            "Local country platform (e.g., Canal+, TVING, Wavve, Globoplay, etc.)": "Local Platform",
+            "Crunchy roll": "Crunchyroll"
+        }
+        discovery_labels = {
+            "Social media buzz (TikTok, Instagram, Twitter/X)": "Social Media Buzz",
+            "Streaming platform recommendations (Homepage / Top 10)": "Platform Recommendations",
+            "Recommendations from friends or family": "Friends & Family",
+            "Online forums and communities (Reddit, Discord)": "Online Forums",
+            "Trailers on YouTube": "YouTube Trailers"
+        }
+
+        col_s1, col_s2 = st.columns(2)
+        with col_s1:
+            disc_counts = _count_multiselect(filtered_survey["discovery_channel"], label_map=discovery_labels)
+            fig_disc = px.bar(
+                x=disc_counts.values,
+                y=disc_counts.index,
+                orientation="h",
+                title="Discovery Channels for Foreign Content",
+                labels={"x": "Mentions", "y": "Channel"},
+                color_discrete_sequence=["#2563eb"]
+            )
+            fig_disc.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+            st.plotly_chart(fig_disc, use_container_width=True)
+
+        with col_s2:
+            sub_counts = filtered_survey["subtitle_preference"].value_counts()
+            fig_sub = px.pie(
+                names=sub_counts.index,
+                values=sub_counts.values,
+                hole=0.4,
+                title="Viewing Preferences (Subtitles vs Dubbing)",
+                color_discrete_sequence=["#2563eb", "#10b981", "#60a5fa"]
+            )
+            fig_sub.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+            st.plotly_chart(fig_sub, use_container_width=True)
+
+        col_s3, col_s4 = st.columns(2)
+        with col_s3:
+            plat_counts = _count_multiselect(filtered_survey["platforms"], label_map=platform_labels, split_commas=True)
+            fig_plat = px.bar(
+                x=plat_counts.values,
+                y=plat_counts.index,
+                orientation="h",
+                title="Streaming Platforms Used Regularly",
+                labels={"x": "Respondents", "y": "Platform"},
+                color_discrete_sequence=["#10b981"]
+            )
+            fig_plat.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+            st.plotly_chart(fig_plat, use_container_width=True)
+
+        with col_s4:
+            genre_counts = _count_multiselect(filtered_survey["favorite_genres"])
+            fig_genre = px.bar(
+                x=genre_counts.values,
+                y=genre_counts.index,
+                orientation="h",
+                title="Top Favorite Genres",
+                labels={"x": "Selections", "y": "Genre"},
+                color_discrete_sequence=["#2563eb"]
+            )
+            fig_genre.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+            st.plotly_chart(fig_genre, use_container_width=True)
+
+        col_s5, col_s6 = st.columns(2)
+        with col_s5:
+            origin_counts = _count_multiselect(filtered_survey["foreign_content_origin"])
+            fig_origin = px.bar(
+                x=origin_counts.values,
+                y=origin_counts.index,
+                orientation="h",
+                title="Most Watched Foreign Content Origins",
+                labels={"x": "Mentions", "y": "Region / Country"},
+                color_discrete_sequence=["#10b981"]
+            )
+            fig_origin.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+            st.plotly_chart(fig_origin, use_container_width=True)
+
+        with col_s6:
+            freq_counts = filtered_survey["foreign_watch_frequency"].value_counts()
+            fig_freq = px.bar(
+                x=freq_counts.index,
+                y=freq_counts.values,
+                title="Foreign Content Watching Frequency",
+                labels={"x": "Frequency", "y": "Respondents"},
+                color_discrete_sequence=["#2563eb"]
+            )
+            fig_freq.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+            st.plotly_chart(fig_freq, use_container_width=True)
+
+        st.markdown("#### Respondent Profiles & Cultural Impact")
+        display_cols = [
+            "country",
+            "age_group",
+            "watch_hours_category",
+            "foreign_watch_frequency",
+            "subtitle_preference",
+            "cultural_influence_score",
+            "favorite_foreign_title"
+        ]
+        table_df = filtered_survey[display_cols].copy()
+        table_df["favorite_foreign_title"] = table_df["favorite_foreign_title"].fillna("—")
+        st.dataframe(
+            table_df,
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "country": st.column_config.TextColumn("Nationality"),
+                "age_group": st.column_config.TextColumn("Age Group"),
+                "watch_hours_category": st.column_config.TextColumn("Weekly Hours"),
+                "foreign_watch_frequency": st.column_config.TextColumn("Foreign Watch Freq."),
+                "subtitle_preference": st.column_config.TextColumn("Audio / Subtitles"),
+                "cultural_influence_score": st.column_config.NumberColumn("Cultural Impact (1-5)", format="%d / 5"),
+                "favorite_foreign_title": st.column_config.TextColumn("Favorite Foreign Title")
+            }
         )
-        st.plotly_chart(fig_disc, use_container_width=True)
-        
-    with col_s2:
-        sub_counts = survey_df["subtitle_preference"].value_counts()
-        fig_sub = px.pie(
-            names=sub_counts.index,
-            values=sub_counts.values,
-            title="Viewing Preferences (Subtitles vs Dubbing)"
-        )
-        st.plotly_chart(fig_sub, use_container_width=True)
 
 with tab4:
     st.subheader("Level 3: Global Content Diffusion (Country to World)")
@@ -230,7 +373,12 @@ with tab4:
         all_titles = sorted(netflix_df["show_title"].unique())
         selected_title = st.selectbox("Select Title:", all_titles, index=0)
         
-        title_footprint = netflix_df[netflix_df["show_title"] == selected_title].sort_values(by="weeks_in_top10", ascending=False)
+        title_footprint = (
+            netflix_df[netflix_df["show_title"] == selected_title]
+            .groupby("country_name", as_index=False)["weeks_in_top10"]
+            .max()
+            .sort_values(by="weeks_in_top10", ascending=False)
+        )
         
         st.metric(f"Countries Reached by '{selected_title}'", len(title_footprint))
         

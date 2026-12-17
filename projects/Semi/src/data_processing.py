@@ -13,6 +13,10 @@ def clean_country_name(val):
         return "South Korea"
     elif "china" in v:
         return "China"
+    elif "bulgaria" in v:
+        return "Bulgaria"
+    elif "swiss" in v or "switzerland" in v:
+        return "Switzerland"
     return val.strip().title()
 
 def process_survey_data(filepath="data/survey_responses.csv"):
@@ -27,7 +31,8 @@ def process_survey_data(filepath="data/survey_responses.csv"):
         df.columns[7]: "foreign_content_origin",
         df.columns[8]: "subtitle_preference",
         df.columns[9]: "discovery_channel",
-        df.columns[10]: "cultural_influence_score"
+        df.columns[10]: "cultural_influence_score",
+        df.columns[11]: "favorite_foreign_title"
     }
     df = df.rename(columns=col_mapping)
     df["country"] = df["country"].apply(clean_country_name)
