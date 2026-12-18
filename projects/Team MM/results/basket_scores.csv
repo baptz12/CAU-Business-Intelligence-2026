@@ -1,0 +1,721 @@
+id,market,method,hit1,hit3,precision3,ndcg3,mrr,suggested
+TX00753,AE_Dubai,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.5277777777777778,Bread|Chicken|Mineral_Water|Rice
+TX00753,AE_Dubai,Market popularity,0,1,0.3333333333333333,0.5654648767857288,0.41666666666666663,Chicken|Dates|Mineral_Water|Rice
+TX00753,AE_Dubai,Market + basket,0,0.5,0.16666666666666666,0.25,0.29166666666666663,Bread|Chicken|Milk|Mineral_Water|Rice
+TX00753,AE_Dubai,Item cosine CF,0,0.5,0.16666666666666666,0.25,0.29166666666666663,Bread|Chicken|Milk|Mineral_Water|Rice
+TX00867,AE_Dubai,Global popularity,0,0,0.0,0,0.1875,Bread|Mineral_Water|Rice
+TX00867,AE_Dubai,Market popularity,0,0.25,0.08333333333333333,0.125,0.16666666666666666,Chicken|Dates|Mineral_Water|Rice
+TX00867,AE_Dubai,Market + basket,0,0,0.0,0,0.13680555555555557,Bread|Mineral_Water|Rice|Soft_Drink
+TX00867,AE_Dubai,Item cosine CF,0,0,0.0,0,0.13619505494505496,Bread|Mineral_Water|Rice|Soft_Drink
+TX00780,AE_Dubai,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.2338935574229692,Bread|Chicken|Mineral_Water|Rice
+TX00780,AE_Dubai,Market popularity,0.3333333333333333,1,0.3333333333333333,0.6666666666666666,0.5555555555555556,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00780,AE_Dubai,Market + basket,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Chicken|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00780,AE_Dubai,Item cosine CF,1,1,0.3333333333333333,1.0,1.0,Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00817,AE_Dubai,Global popularity,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3055555555555555,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00817,AE_Dubai,Market popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5208333333333334,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00817,AE_Dubai,Market + basket,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.4619883040935672,Bread|Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00817,AE_Dubai,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.26666666666666666,Bread|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00761,AE_Dubai,Global popularity,0,0,0.0,0,0.18333333333333335,Bread|Mineral_Water|Rice
+TX00761,AE_Dubai,Market popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.19444444444444442,Chicken|Dates|Mineral_Water|Rice
+TX00761,AE_Dubai,Market + basket,0,0.6666666666666666,0.2222222222222222,0.3333333333333333,0.2698412698412698,Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00761,AE_Dubai,Item cosine CF,0,1,0.3333333333333333,0.5872865023809717,0.4444444444444444,Chicken|Milk|Mineral_Water|Rice|Sandwich|Soft_Drink
+TX00792,AE_Dubai,Global popularity,0,0.5714285714285714,0.19047619047619047,0.3231227867347021,0.30476190476190473,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00792,AE_Dubai,Market popularity,0.14285714285714285,0.14285714285714285,0.047619047619047616,0.14285714285714285,0.2795918367346939,Chicken|Dates|Mineral_Water|Rice
+TX00792,AE_Dubai,Market + basket,0.14285714285714285,0.42857142857142855,0.14285714285714285,0.2857142857142857,0.3227891156462585,Bread|Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00792,AE_Dubai,Item cosine CF,0.2857142857142857,0.42857142857142855,0.14285714285714285,0.37584710765306534,0.44291898577612865,Bread|Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00818,AE_Dubai,Global popularity,0,0,0.0,0,0.2,Bread|Mineral_Water|Rice
+TX00818,AE_Dubai,Market popularity,0,0,0.0,0,0.12261904761904761,Chicken|Mineral_Water|Rice
+TX00818,AE_Dubai,Market + basket,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.1898148148148148,Chicken|Milk|Mineral_Water|Rice|Soft_Drink
+TX00818,AE_Dubai,Item cosine CF,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.42592592592592593,Dessert|Milk|Mineral_Water|Rice|Sandwich|Soft_Drink
+TX00823,AE_Dubai,Global popularity,0,0.5,0.16666666666666666,0.2827324383928644,0.28869047619047616,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00823,AE_Dubai,Market popularity,0.25,0.5,0.16666666666666666,0.4077324383928644,0.44285714285714284,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00823,AE_Dubai,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.37916666666666665,Dates|Milk|Mineral_Water|Rice
+TX00823,AE_Dubai,Item cosine CF,0,0.25,0.08333333333333333,0.15773243839286438,0.21205357142857142,Dates|Dessert|Milk|Mineral_Water|Rice|Sandwich
+TX00756,AE_Dubai,Global popularity,0,0.25,0.08333333333333333,0.15773243839286438,0.26071428571428573,Bread|Chicken|Mineral_Water|Rice
+TX00756,AE_Dubai,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.3586309523809524,Chicken|Dates|Mineral_Water|Rice
+TX00756,AE_Dubai,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.35,Bread|Chicken|Dates|Mineral_Water|Rice
+TX00756,AE_Dubai,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.34356060606060607,Bread|Dates|Mineral_Water|Rice|Sandwich
+TX00885,AE_Dubai,Global popularity,0.4,0.8,0.26666666666666666,0.6261859507142915,0.5777777777777777,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00885,AE_Dubai,Market popularity,0.6,0.6,0.19999999999999998,0.6,0.6611111111111111,Bread|Chicken|Dates|Milk|Mineral_Water|Rice
+TX00885,AE_Dubai,Market + basket,0.6,0.6,0.19999999999999998,0.6,0.6611111111111111,Bread|Chicken|Dates|Milk|Mineral_Water|Rice
+TX00885,AE_Dubai,Item cosine CF,0.6,0.6,0.19999999999999998,0.6,0.6533333333333333,Bread|Chicken|Dates|Dessert|Fruit|Mineral_Water|Rice
+TX00879,AE_Dubai,Global popularity,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3253968253968254,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00879,AE_Dubai,Market popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5555555555555556,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00879,AE_Dubai,Market + basket,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5666666666666667,Bread|Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00879,AE_Dubai,Item cosine CF,0,0.6666666666666666,0.2222222222222222,0.420619835714305,0.4166666666666667,Bread|Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00849,AE_Dubai,Global popularity,0,0.5,0.16666666666666666,0.25,0.2230392156862745,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00849,AE_Dubai,Market popularity,0,0.25,0.08333333333333333,0.125,0.22916666666666666,Chicken|Dates|Mineral_Water|Rice
+TX00849,AE_Dubai,Market + basket,0,0,0.0,0,0.18154761904761904,Dates|Mineral_Water|Rice
+TX00849,AE_Dubai,Item cosine CF,0,0,0.0,0,0.16558441558441558,Dates|Eggs|Mineral_Water|Rice
+TX00826,AE_Dubai,Global popularity,0,0.25,0.08333333333333333,0.15773243839286438,0.21800595238095238,Bread|Chicken|Mineral_Water|Rice
+TX00826,AE_Dubai,Market popularity,0.25,0.5,0.16666666666666666,0.375,0.41666666666666663,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00826,AE_Dubai,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.3958333333333333,Chicken|Milk|Mineral_Water|Rice|Soft_Drink
+TX00826,AE_Dubai,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.3854166666666667,Chicken|Milk|Mineral_Water|Rice|Soft_Drink
+TX00833,AE_Dubai,Global popularity,0.16666666666666666,0.5,0.16666666666666666,0.37697658452381916,0.4017094017094017,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00833,AE_Dubai,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.27589285714285716,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00833,AE_Dubai,Market + basket,0,0.5,0.16666666666666666,0.31546487678572877,0.32626262626262625,Bread|Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00833,AE_Dubai,Item cosine CF,0.16666666666666666,0.6666666666666666,0.2222222222222222,0.46030991785715253,0.45,Bread|Chicken|Coffee|Dates|Dessert|Mineral_Water|Rice|Soft_Drink
+TX00895,AE_Dubai,Global popularity,0,0.6666666666666666,0.2222222222222222,0.420619835714305,0.35294117647058826,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00895,AE_Dubai,Market popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.5277777777777778,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00895,AE_Dubai,Market + basket,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.5111111111111111,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00895,AE_Dubai,Item cosine CF,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5666666666666667,Dates|Fruit|Milk|Mineral_Water|Rice|Soft_Drink
+TX00787,AE_Dubai,Global popularity,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.75,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00787,AE_Dubai,Market popularity,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7333333333333334,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00787,AE_Dubai,Market + basket,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7333333333333334,Bread|Chicken|Dates|Mineral_Water|Rice
+TX00787,AE_Dubai,Item cosine CF,0,0.6666666666666666,0.2222222222222222,0.420619835714305,0.3888888888888889,Bread|Chicken|Dates|Milk|Mineral_Water|Rice|Sandwich
+TX00769,AE_Dubai,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.2777777777777778,Bread|Chicken|Mineral_Water|Rice
+TX00769,AE_Dubai,Market popularity,0.5,1,0.3333333333333333,0.75,0.6666666666666666,Chicken|Dates|Mineral_Water|Rice
+TX00769,AE_Dubai,Market + basket,0.5,1,0.3333333333333333,0.8154648767857288,0.75,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00769,AE_Dubai,Item cosine CF,0.5,1,0.3333333333333333,0.8154648767857288,0.75,Bread|Dates|Milk|Mineral_Water|Rice
+TX00752,AE_Dubai,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.498989898989899,Bread|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00752,AE_Dubai,Market popularity,0.2222222222222222,0.8888888888888888,0.2962962962962963,0.61374655714287,0.537037037037037,Bread|Chicken|Coffee|Dates|Dessert|Eggs|Fruit|Milk|Mineral_Water|Rice|Soft_Drink
+TX00752,AE_Dubai,Market + basket,0.2222222222222222,0.7777777777777778,0.25925925925925924,0.572738751984143,0.55,Bread|Chicken|Coffee|Dates|Dessert|Fruit|Milk|Mineral_Water|Rice|Soft_Drink
+TX00752,AE_Dubai,Item cosine CF,0.2222222222222222,0.8888888888888888,0.2962962962962963,0.6428420579365273,0.5666666666666667,Bread|Chicken|Coffee|Dates|Dessert|Fruit|Milk|Mineral_Water|Rice|Sandwich|Soft_Drink
+TX00847,AE_Dubai,Global popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.17592592592592593,Bread|Chicken|Mineral_Water|Rice
+TX00847,AE_Dubai,Market popularity,0,0,0.0,0,0.10972222222222222,Chicken|Mineral_Water|Rice
+TX00847,AE_Dubai,Market + basket,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.16198830409356724,Bread|Chicken|Mineral_Water|Rice
+TX00847,AE_Dubai,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.22685185185185186,Bread|Chicken|Eggs|Mineral_Water|Rice
+TX00871,AE_Dubai,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.43333333333333335,Bread|Chicken|Mineral_Water|Rice
+TX00871,AE_Dubai,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.25,Chicken|Dates|Mineral_Water|Rice
+TX00871,AE_Dubai,Market + basket,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3194444444444444,Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00871,AE_Dubai,Item cosine CF,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3611111111111111,Chicken|Milk|Mineral_Water|Sandwich|Soft_Drink
+TX00782,AE_Dubai,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.26666666666666666,Bread|Chicken|Mineral_Water|Rice
+TX00782,AE_Dubai,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4166666666666667,Chicken|Dates|Mineral_Water|Rice
+TX00782,AE_Dubai,Market + basket,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.49206349206349204,Chicken|Dates|Mineral_Water|Rice|Soft_Drink
+TX00782,AE_Dubai,Item cosine CF,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5833333333333334,Chicken|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00814,AE_Dubai,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.2338935574229692,Bread|Chicken|Mineral_Water|Rice
+TX00814,AE_Dubai,Market popularity,0.3333333333333333,1,0.3333333333333333,0.6666666666666666,0.5555555555555556,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00814,AE_Dubai,Market + basket,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Chicken|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00814,AE_Dubai,Item cosine CF,1,1,0.3333333333333333,1.0,1.0,Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00820,AE_Dubai,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.2338935574229692,Bread|Chicken|Mineral_Water|Rice
+TX00820,AE_Dubai,Market popularity,0.3333333333333333,1,0.3333333333333333,0.6666666666666666,0.5555555555555556,Chicken|Dates|Milk|Mineral_Water|Rice
+TX00820,AE_Dubai,Market + basket,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Chicken|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00820,AE_Dubai,Item cosine CF,1,1,0.3333333333333333,1.0,1.0,Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00822,AE_Dubai,Global popularity,0.5,1,0.3333333333333333,0.75,0.6666666666666666,Bread|Chicken|Mineral_Water|Rice
+TX00822,AE_Dubai,Market popularity,0,1,0.3333333333333333,0.6309297535714575,0.5,Chicken|Dates|Mineral_Water|Rice
+TX00822,AE_Dubai,Market + basket,1,1,0.3333333333333333,1.0,1.0,Bread|Chicken|Mineral_Water|Rice
+TX00822,AE_Dubai,Item cosine CF,1,1,0.3333333333333333,1.0,1.0,Bread|Chicken|Mineral_Water|Rice|Sandwich
+TX00811,AE_Dubai,Global popularity,0,0,0.0,0,0.12380952380952381,Bread|Mineral_Water|Rice
+TX00811,AE_Dubai,Market popularity,0,0,0.0,0,0.06547619047619047,Chicken|Mineral_Water|Rice
+TX00811,AE_Dubai,Market + basket,0,0,0.0,0,0.06227106227106227,Chicken|Milk|Mineral_Water|Rice|Soft_Drink
+TX00811,AE_Dubai,Item cosine CF,0,0,0.0,0,0.04880952380952381,Bread|Fruit|Milk|Mineral_Water|Soft_Drink
+TX00793,AE_Dubai,Global popularity,0,0.14285714285714285,0.047619047619047616,0.09013282193877965,0.19149659863945578,Bread|Chicken|Mineral_Water|Rice
+TX00793,AE_Dubai,Market popularity,0.14285714285714285,0.14285714285714285,0.047619047619047616,0.14285714285714285,0.2551638837353123,Chicken|Dates|Mineral_Water|Rice
+TX00793,AE_Dubai,Market + basket,0.14285714285714285,0.14285714285714285,0.047619047619047616,0.14285714285714285,0.24933003504432075,Bread|Chicken|Dates|Mineral_Water|Rice
+TX00793,AE_Dubai,Item cosine CF,0.14285714285714285,0.14285714285714285,0.047619047619047616,0.14285714285714285,0.2475726654298083,Bread|Chicken|Dates|Mineral_Water|Rice
+TX00837,AE_Dubai,Global popularity,0,0.2,0.06666666666666667,0.1,0.191991341991342,Bread|Chicken|Mineral_Water|Rice
+TX00837,AE_Dubai,Market popularity,0,0,0.0,0,0.11968253968253968,Chicken|Mineral_Water|Rice
+TX00837,AE_Dubai,Market + basket,0,0,0.0,0,0.1272408963585434,Chicken|Milk|Mineral_Water|Rice|Soft_Drink
+TX00837,AE_Dubai,Item cosine CF,0,0,0.0,0,0.14047619047619048,Milk|Mineral_Water|Rice|Soft_Drink
+TX00869,AE_Dubai,Global popularity,0,0.2,0.06666666666666667,0.1261859507142915,0.21333333333333332,Bread|Chicken|Mineral_Water|Rice
+TX00869,AE_Dubai,Market popularity,0.2,0.6,0.19999999999999998,0.4,0.3688888888888889,Bread|Chicken|Dates|Milk|Mineral_Water|Rice
+TX00869,AE_Dubai,Market + basket,0.6,0.6,0.19999999999999998,0.6,0.6403846153846153,Chicken|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00869,AE_Dubai,Item cosine CF,0.6,0.6,0.19999999999999998,0.6,0.64,Bread|Dates|Milk|Mineral_Water|Rice|Sandwich|Soft_Drink
+TX00762,AE_Dubai,Global popularity,0,0.2,0.06666666666666667,0.1261859507142915,0.19833333333333333,Bread|Chicken|Mineral_Water|Rice
+TX00762,AE_Dubai,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.28484848484848485,Chicken|Dates|Mineral_Water|Rice
+TX00762,AE_Dubai,Market + basket,0.2,0.2,0.06666666666666667,0.2,0.2961111111111111,Chicken|Dates|Mineral_Water|Rice
+TX00762,AE_Dubai,Item cosine CF,0.2,0.2,0.06666666666666667,0.2,0.31261904761904763,Bread|Chicken|Dates|Milk|Mineral_Water|Rice
+TX00876,AE_Dubai,Global popularity,0,0.25,0.08333333333333333,0.15773243839286438,0.2875,Bread|Chicken|Mineral_Water|Rice
+TX00876,AE_Dubai,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.3759920634920635,Chicken|Dates|Mineral_Water|Rice
+TX00876,AE_Dubai,Market + basket,0.25,0.5,0.16666666666666666,0.4077324383928644,0.4375,Chicken|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00876,AE_Dubai,Item cosine CF,0,0.5,0.16666666666666666,0.25,0.2222222222222222,Bread|Dates|Milk|Mineral_Water|Rice|Soft_Drink
+TX00685,FR_Paris,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.25,Bread|Chicken|Mineral_Water|Rice
+TX00685,FR_Paris,Market popularity,0,1,0.3333333333333333,0.5436432511904858,0.3888888888888889,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00685,FR_Paris,Market + basket,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.34444444444444444,Bread|Butter|Chicken|Coffee|Rice
+TX00685,FR_Paris,Item cosine CF,0,0,0.0,0,0.17261904761904762,Bread|Chicken|Pasta|Rice|Soft_Drink
+TX00622,FR_Paris,Global popularity,0,0,0.0,0,0.10267857142857142,Bread|Mineral_Water|Rice
+TX00622,FR_Paris,Market popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.2777777777777778,Bread|Butter|Coffee|Rice
+TX00622,FR_Paris,Market + basket,0,0,0.0,0,0.1527777777777778,Bread|Butter|Mineral_Water|Rice
+TX00622,FR_Paris,Item cosine CF,0,0,0.0,0,0.09191176470588236,Bread|Butter|Mineral_Water|Rice
+TX00633,FR_Paris,Global popularity,0,0,0.0,0,0.06944444444444445,Bread|Mineral_Water|Rice
+TX00633,FR_Paris,Market popularity,0,0,0.0,0,0.07045454545454546,Bread|Coffee|Rice
+TX00633,FR_Paris,Market + basket,0,0,0.0,0,0.06666666666666667,Bread|Butter|Coffee|Rice
+TX00633,FR_Paris,Item cosine CF,0,0,0.0,0,0.05131578947368421,Bread|Butter|Mineral_Water|Pasta|Rice
+TX00667,FR_Paris,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.525,Bread|Chicken|Mineral_Water|Rice
+TX00667,FR_Paris,Market popularity,0,0.5,0.16666666666666666,0.25,0.19607843137254902,Bread|Butter|Coffee|Rice
+TX00667,FR_Paris,Market + basket,0,0.5,0.16666666666666666,0.31546487678572877,0.28846153846153844,Bread|Chicken|Coffee|Mineral_Water|Rice
+TX00667,FR_Paris,Item cosine CF,0,0.5,0.16666666666666666,0.25,0.23809523809523808,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink
+TX00661,FR_Paris,Global popularity,0,0.75,0.25,0.44046487678572877,0.3464912280701754,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00661,FR_Paris,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.36137218045112784,Bread|Butter|Coffee|Rice
+TX00661,FR_Paris,Market + basket,0.25,0.5,0.16666666666666666,0.375,0.38220551378446116,Bread|Butter|Coffee|Mineral_Water|Pasta|Rice
+TX00661,FR_Paris,Item cosine CF,0.25,0.5,0.16666666666666666,0.375,0.4089912280701754,Bread|Butter|Coffee|Fruit|Mineral_Water|Pasta|Soft_Drink
+TX00717,FR_Paris,Global popularity,0,0.5,0.16666666666666666,0.25,0.24444444444444444,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00717,FR_Paris,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.59375,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00717,FR_Paris,Market + basket,0.25,0.75,0.25,0.5327324383928644,0.49404761904761907,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00717,FR_Paris,Item cosine CF,0.25,0.75,0.25,0.5327324383928644,0.5083333333333333,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00614,FR_Paris,Global popularity,0.2,0.4,0.13333333333333333,0.3261859507142915,0.3876068376068376,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00614,FR_Paris,Market popularity,0.2,0.4,0.13333333333333333,0.3261859507142915,0.37166666666666665,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00614,FR_Paris,Market + basket,0.2,0.4,0.13333333333333333,0.3,0.34595238095238096,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00614,FR_Paris,Item cosine CF,0.2,0.2,0.06666666666666667,0.2,0.32395604395604394,Bread|Butter|Chicken|Coffee|Mineral_Water
+TX00678,FR_Paris,Global popularity,0,0,0.0,0,0.125,Bread|Mineral_Water|Rice
+TX00678,FR_Paris,Market popularity,0,0,0.0,0,0.08496732026143791,Bread|Coffee|Rice
+TX00678,FR_Paris,Market + basket,0,0,0.0,0,0.09191176470588236,Bread|Coffee|Mineral_Water|Pasta|Rice
+TX00678,FR_Paris,Item cosine CF,0,0,0.0,0,0.09401709401709402,Bread|Mineral_Water|Pasta|Rice|Soft_Drink
+TX00623,FR_Paris,Global popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.2611111111111111,Bread|Chicken|Mineral_Water|Rice
+TX00623,FR_Paris,Market popularity,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7142857142857143,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00623,FR_Paris,Market + basket,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7222222222222222,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00623,FR_Paris,Item cosine CF,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5666666666666667,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00699,FR_Paris,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5666666666666667,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00699,FR_Paris,Market popularity,1,1,0.3333333333333333,1.0,1.0,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00699,FR_Paris,Market + basket,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00699,FR_Paris,Item cosine CF,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Bread|Butter|Chicken|Coffee|Eggs|Mineral_Water|Rice
+TX00628,FR_Paris,Global popularity,0.42857142857142855,0.5714285714285714,0.19047619047619047,0.5,0.5248917748917749,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00628,FR_Paris,Market popularity,0.14285714285714285,0.42857142857142855,0.14285714285714285,0.30441853622449394,0.3348603777175206,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00628,FR_Paris,Market + basket,0.14285714285714285,0.42857142857142855,0.14285714285714285,0.2857142857142857,0.3171114599686028,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00628,FR_Paris,Item cosine CF,0.2857142857142857,0.2857142857142857,0.09523809523809523,0.2857142857142857,0.3899659863945578,Bread|Butter|Chicken|Coffee|Mineral_Water|Tea
+TX00655,FR_Paris,Global popularity,0,0.25,0.08333333333333333,0.125,0.14102564102564102,Bread|Chicken|Mineral_Water|Rice
+TX00655,FR_Paris,Market popularity,0.25,0.5,0.16666666666666666,0.375,0.41904761904761906,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00655,FR_Paris,Market + basket,0.25,0.75,0.25,0.5,0.4523809523809524,Bread|Butter|Chicken|Coffee|Mineral_Water|Pasta
+TX00655,FR_Paris,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.4041666666666667,Bread|Coffee|Mineral_Water|Soft_Drink|Tea
+TX00736,FR_Paris,Global popularity,0,0.4,0.13333333333333333,0.2261859507142915,0.23919413919413918,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00736,FR_Paris,Market popularity,0,0,0.0,0,0.12818181818181817,Bread|Coffee|Rice
+TX00736,FR_Paris,Market + basket,0,0.2,0.06666666666666667,0.1261859507142915,0.17373737373737375,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00736,FR_Paris,Item cosine CF,0.2,0.2,0.06666666666666667,0.2,0.2688888888888889,Bread|Butter|Cheese|Mineral_Water|Rice|Soft_Drink
+TX00742,FR_Paris,Global popularity,0.25,0.5,0.16666666666666666,0.4077324383928644,0.45625,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00742,FR_Paris,Market popularity,0.75,0.75,0.25,0.75,0.7727272727272727,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00742,FR_Paris,Market + basket,0.75,0.75,0.25,0.75,0.7857142857142857,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink
+TX00742,FR_Paris,Item cosine CF,0.5,0.75,0.25,0.6577324383928644,0.6875,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice|Sandwich|Soft_Drink
+TX00659,FR_Paris,Global popularity,0,0.2,0.06666666666666667,0.1,0.16666666666666666,Bread|Chicken|Mineral_Water|Rice
+TX00659,FR_Paris,Market popularity,0.2,0.4,0.13333333333333333,0.3,0.37333333333333335,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00659,FR_Paris,Market + basket,0.2,0.6,0.19999999999999998,0.4,0.41666666666666663,Bread|Butter|Coffee|Mineral_Water|Pasta|Rice|Soft_Drink
+TX00659,FR_Paris,Item cosine CF,0.2,0.8,0.26666666666666666,0.5,0.44,Bread|Butter|Coffee|Mineral_Water|Pasta|Soft_Drink|Tea
+TX00631,FR_Paris,Global popularity,0,0.4,0.13333333333333333,0.2,0.2042857142857143,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00631,FR_Paris,Market popularity,0.4,0.4,0.13333333333333333,0.4,0.493956043956044,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00631,FR_Paris,Market + basket,0.4,0.4,0.13333333333333333,0.4,0.47023809523809523,Bread|Butter|Coffee|Mineral_Water|Rice|Soft_Drink
+TX00631,FR_Paris,Item cosine CF,0.2,0.4,0.13333333333333333,0.3261859507142915,0.36666666666666664,Bread|Butter|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00750,FR_Paris,Global popularity,0,0,0.0,0,0.14583333333333331,Bread|Mineral_Water|Rice
+TX00750,FR_Paris,Market popularity,0,0,0.0,0,0.10416666666666666,Bread|Coffee|Rice
+TX00750,FR_Paris,Market + basket,0,0,0.0,0,0.07670454545454546,Bread|Butter|Mineral_Water|Pasta
+TX00750,FR_Paris,Item cosine CF,0,0,0.0,0,0.06346153846153846,Bread|Butter|Cheese|Mineral_Water|Pasta
+TX00664,FR_Paris,Global popularity,0,0,0.0,0,0.08831908831908832,Bread|Mineral_Water|Rice
+TX00664,FR_Paris,Market popularity,0,0,0.0,0,0.15067340067340068,Bread|Coffee|Rice
+TX00664,FR_Paris,Market + basket,0,0,0.0,0,0.15,Bread|Chicken|Coffee|Mineral_Water|Pasta
+TX00664,FR_Paris,Item cosine CF,0,0,0.0,0,0.13400673400673402,Bread|Chicken|Mineral_Water|Pasta
+TX00741,FR_Paris,Global popularity,0,0.16666666666666666,0.05555555555555555,0.08333333333333333,0.154503367003367,Bread|Chicken|Mineral_Water|Rice
+TX00741,FR_Paris,Market popularity,0.3333333333333333,0.5,0.16666666666666666,0.4384882922619096,0.4988095238095238,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00741,FR_Paris,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5682539682539682,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink
+TX00741,FR_Paris,Item cosine CF,0.16666666666666666,0.5,0.16666666666666666,0.37697658452381916,0.40714285714285714,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00617,FR_Paris,Global popularity,0,0,0.0,0,0.06516290726817042,Bread|Mineral_Water|Rice
+TX00617,FR_Paris,Market popularity,0,0,0.0,0,0.1412037037037037,Bread|Coffee|Rice
+TX00617,FR_Paris,Market + basket,0,0,0.0,0,0.09875541125541125,Bread|Coffee|Mineral_Water|Rice
+TX00617,FR_Paris,Item cosine CF,0,0,0.0,0,0.07211538461538462,Bread|Mineral_Water|Pasta|Sandwich|Soft_Drink
+TX00679,FR_Paris,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4666666666666667,Bread|Chicken|Mineral_Water|Rice
+TX00679,FR_Paris,Market popularity,0,0.6666666666666666,0.2222222222222222,0.420619835714305,0.3888888888888889,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00679,FR_Paris,Market + basket,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3333333333333333,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00679,FR_Paris,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.24206349206349206,Bread|Butter|Chicken|Coffee|Eggs|Mineral_Water
+TX00728,FR_Paris,Global popularity,0,0,0.0,0,0.15873015873015872,Bread|Mineral_Water|Rice
+TX00728,FR_Paris,Market popularity,0,0,0.0,0,0.18333333333333335,Bread|Coffee|Rice
+TX00728,FR_Paris,Market + basket,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.28703703703703703,Bread|Butter|Coffee|Rice
+TX00728,FR_Paris,Item cosine CF,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.47777777777777775,Bread|Butter|Chicken|Rice|Sandwich|Soft_Drink
+TX00716,FR_Paris,Global popularity,0,0,0.0,0,0.12087912087912088,Bread|Mineral_Water|Rice
+TX00716,FR_Paris,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.23703703703703705,Bread|Butter|Coffee|Rice
+TX00716,FR_Paris,Market + basket,0,0,0.0,0,0.10966810966810966,Bread|Butter|Mineral_Water|Rice
+TX00716,FR_Paris,Item cosine CF,0,0,0.0,0,0.07980769230769232,Bread|Butter|Mineral_Water|Pasta|Rice|Yogurt
+TX00662,FR_Paris,Global popularity,0,0,0.0,0,0.15625,Bread|Mineral_Water|Rice
+TX00662,FR_Paris,Market popularity,0,0,0.0,0,0.1111111111111111,Bread|Coffee|Rice
+TX00662,FR_Paris,Market + basket,0,0,0.0,0,0.13571428571428573,Bread|Butter|Mineral_Water|Rice
+TX00662,FR_Paris,Item cosine CF,0,0,0.0,0,0.12142857142857143,Bread|Butter|Mineral_Water|Rice
+TX00642,FR_Paris,Global popularity,0,0.25,0.08333333333333333,0.125,0.17777777777777776,Bread|Chicken|Mineral_Water|Rice
+TX00642,FR_Paris,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.5400641025641025,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00642,FR_Paris,Market + basket,0.25,0.5,0.16666666666666666,0.4077324383928644,0.4166666666666667,Bread|Butter|Coffee|Mineral_Water|Rice|Soft_Drink
+TX00642,FR_Paris,Item cosine CF,0.25,0.5,0.16666666666666666,0.4077324383928644,0.42738095238095236,Bread|Butter|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00738,FR_Paris,Global popularity,0,0.5,0.16666666666666666,0.25,0.19444444444444442,Bread|Chicken|Mineral_Water|Rice
+TX00738,FR_Paris,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.525,Bread|Butter|Coffee|Rice
+TX00738,FR_Paris,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.525,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00738,FR_Paris,Item cosine CF,0,0,0.0,0,0.08055555555555555,Butter|Coffee|Mineral_Water|Pasta|Rice|Soft_Drink
+TX00708,FR_Paris,Global popularity,0,0.25,0.08333333333333333,0.125,0.1829212454212454,Bread|Chicken|Mineral_Water|Rice
+TX00708,FR_Paris,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.328125,Bread|Butter|Coffee|Rice
+TX00708,FR_Paris,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.3325892857142857,Bread|Butter|Coffee|Mineral_Water|Rice
+TX00708,FR_Paris,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.378125,Bread|Coffee|Mineral_Water|Pasta|Soft_Drink
+TX00618,FR_Paris,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.3416666666666667,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00618,FR_Paris,Market popularity,0.5,0.75,0.25,0.625,0.6083333333333333,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00618,FR_Paris,Market + basket,0.5,0.75,0.25,0.625,0.6060606060606061,Bread|Butter|Coffee|Mineral_Water|Pasta|Rice|Soft_Drink
+TX00618,FR_Paris,Item cosine CF,0.25,0.75,0.25,0.5327324383928644,0.4791666666666667,Bread|Butter|Coffee|Mineral_Water|Pasta|Rice|Soft_Drink
+TX00682,FR_Paris,Global popularity,0,0.5,0.16666666666666666,0.25,0.19999999999999998,Bread|Chicken|Mineral_Water|Rice
+TX00682,FR_Paris,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.5833333333333334,Bread|Butter|Coffee|Rice
+TX00682,FR_Paris,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5625,Bread|Butter|Coffee|Mineral_Water
+TX00682,FR_Paris,Item cosine CF,0,0,0.0,0,0.175,Butter|Cheese|Coffee|Mineral_Water|Soft_Drink|Tea
+TX00712,FR_Paris,Global popularity,0,0.6,0.19999999999999998,0.352371901428583,0.35,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00712,FR_Paris,Market popularity,0.4,0.6,0.19999999999999998,0.5,0.5181818181818182,Bread|Butter|Chicken|Coffee|Mineral_Water|Rice
+TX00712,FR_Paris,Market + basket,0.6,0.6,0.19999999999999998,0.6,0.6785714285714286,Bread|Butter|Coffee|Mineral_Water|Pasta|Rice|Soft_Drink
+TX00712,FR_Paris,Item cosine CF,0.4,0.8,0.26666666666666666,0.652371901428583,0.6333333333333333,Bread|Butter|Coffee|Mineral_Water|Pasta|Rice|Soft_Drink|Tea
+TX00345,IN_Bengaluru,Global popularity,0.2,0.2,0.06666666666666667,0.2,0.2935714285714286,Bread|Chicken|Mineral_Water|Rice
+TX00345,IN_Bengaluru,Market popularity,0.2,0.4,0.13333333333333333,0.3261859507142915,0.3625,Chicken|Dessert|Rice|Soft_Drink|Tea
+TX00345,IN_Bengaluru,Market + basket,0.2,0.4,0.13333333333333333,0.3261859507142915,0.3726190476190476,Curry_Sauce|Mineral_Water|Rice|Soft_Drink|Tea
+TX00345,IN_Bengaluru,Item cosine CF,0,0.2,0.06666666666666667,0.1261859507142915,0.22538461538461538,Curry_Sauce|Mineral_Water|Rice|Tea
+TX00381,IN_Bengaluru,Global popularity,0,0,0.0,0,0.1186831550802139,Bread|Mineral_Water|Rice
+TX00381,IN_Bengaluru,Market popularity,0,0.5,0.16666666666666666,0.2827324383928644,0.2935606060606061,Chicken|Dessert|Rice|Soft_Drink|Tea
+TX00381,IN_Bengaluru,Market + basket,0,0.75,0.25,0.4077324383928644,0.31666666666666665,Curry_Sauce|Dessert|Milk|Rice|Soft_Drink|Tea
+TX00381,IN_Bengaluru,Item cosine CF,0,0.75,0.25,0.47319731517859315,0.4027777777777778,Curry_Sauce|Dessert|Milk|Rice|Soft_Drink|Tea
+TX00370,IN_Bengaluru,Global popularity,0.2,0.2,0.06666666666666667,0.2,0.3375,Bread|Chicken|Mineral_Water|Rice
+TX00370,IN_Bengaluru,Market popularity,0.6,0.8,0.26666666666666666,0.7,0.6833333333333333,Chicken|Curry_Sauce|Dessert|Mineral_Water|Rice|Soft_Drink|Tea
+TX00370,IN_Bengaluru,Market + basket,0.8,0.8,0.26666666666666666,0.8,0.8181818181818182,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00370,IN_Bengaluru,Item cosine CF,0.8,0.8,0.26666666666666666,0.8,0.8181818181818182,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00336,IN_Bengaluru,Global popularity,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3111111111111111,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00336,IN_Bengaluru,Market popularity,0,0,0.0,0,0.15252525252525254,Rice|Soft_Drink|Tea
+TX00336,IN_Bengaluru,Market + basket,0,0,0.0,0,0.21428571428571427,Rice|Soft_Drink|Tea
+TX00336,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.23333333333333334,Coffee|Fruit|Rice|Soft_Drink|Tea
+TX00394,IN_Bengaluru,Global popularity,0.25,0.5,0.16666666666666666,0.375,0.36887254901960786,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00394,IN_Bengaluru,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.39285714285714285,Dessert|Rice|Soft_Drink|Tea
+TX00394,IN_Bengaluru,Market + basket,0.25,0.75,0.25,0.5654648767857288,0.5178571428571429,Chicken|Curry_Sauce|Milk|Rice|Soft_Drink|Tea
+TX00394,IN_Bengaluru,Item cosine CF,0.75,0.75,0.25,0.75,0.7666666666666667,Chicken|Curry_Sauce|Milk|Rice|Soft_Drink|Tea|Yogurt
+TX00369,IN_Bengaluru,Global popularity,0.2,0.8,0.26666666666666666,0.5261859507142915,0.4458333333333333,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00369,IN_Bengaluru,Market popularity,0.6,0.8,0.26666666666666666,0.7,0.6916666666666667,Chicken|Curry_Sauce|Dessert|Mineral_Water|Rice|Soft_Drink|Tea
+TX00369,IN_Bengaluru,Market + basket,0.6,0.8,0.26666666666666666,0.7261859507142915,0.7285714285714285,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00369,IN_Bengaluru,Item cosine CF,0.8,0.8,0.26666666666666666,0.8,0.84,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea|Yogurt
+TX00303,IN_Bengaluru,Global popularity,0,0,0.0,0,0.10753676470588236,Bread|Mineral_Water|Rice
+TX00303,IN_Bengaluru,Market popularity,0,0,0.0,0,0.13033088235294119,Rice|Soft_Drink|Tea
+TX00303,IN_Bengaluru,Market + basket,0,0,0.0,0,0.10243055555555555,Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00303,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.10078044375644994,Milk|Pasta|Rice|Tea
+TX00391,IN_Bengaluru,Global popularity,0,0,0.0,0,0.15555555555555556,Bread|Mineral_Water|Rice
+TX00391,IN_Bengaluru,Market popularity,0,0.3333333333333333,0.1111111111111111,0.18848829226190958,0.28055555555555556,Chicken|Dessert|Rice|Soft_Drink|Tea
+TX00391,IN_Bengaluru,Market + basket,0,0.6666666666666666,0.2222222222222222,0.35515495892857624,0.3055555555555555,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00391,IN_Bengaluru,Item cosine CF,0,0.6666666666666666,0.2222222222222222,0.3987982101190621,0.3501984126984127,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00304,IN_Bengaluru,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.625,Bread|Chicken|Mineral_Water|Rice
+TX00304,IN_Bengaluru,Market popularity,1,1,0.3333333333333333,1.0,1.0,Dessert|Rice|Soft_Drink|Tea
+TX00304,IN_Bengaluru,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.625,Chicken|Curry_Sauce|Dessert|Rice|Soft_Drink
+TX00304,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.14285714285714285,Chicken|Curry_Sauce|Dessert|Soft_Drink
+TX00307,IN_Bengaluru,Global popularity,0,0,0.0,0,0.11458333333333333,Bread|Mineral_Water|Rice
+TX00307,IN_Bengaluru,Market popularity,0,0.5,0.16666666666666666,0.25,0.19298245614035087,Dessert|Rice|Soft_Drink|Tea
+TX00307,IN_Bengaluru,Market + basket,0,0,0.0,0,0.0992063492063492,Fruit|Mineral_Water|Rice|Tea
+TX00307,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.06203007518796992,Fruit|Mineral_Water|Rice|Tea
+TX00374,IN_Bengaluru,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.5846153846153846,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00374,IN_Bengaluru,Market popularity,0.125,0.75,0.25,0.4375,0.36979166666666663,Chicken|Coffee|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00374,IN_Bengaluru,Market + basket,0.125,0.75,0.25,0.4375,0.3802083333333333,Chicken|Curry_Sauce|Dessert|Fruit|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00374,IN_Bengaluru,Item cosine CF,0.125,0.625,0.20833333333333334,0.375,0.36979166666666663,Chicken|Curry_Sauce|Dessert|Fruit|Milk|Rice|Soft_Drink|Tea|Yogurt
+TX00440,IN_Bengaluru,Global popularity,0.25,0.5,0.16666666666666666,0.375,0.36589635854341734,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00440,IN_Bengaluru,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.3958333333333333,Dessert|Rice|Soft_Drink|Tea
+TX00440,IN_Bengaluru,Market + basket,0.25,0.75,0.25,0.5,0.4375,Chicken|Curry_Sauce|Milk|Rice|Soft_Drink|Tea
+TX00440,IN_Bengaluru,Item cosine CF,0.75,0.75,0.25,0.75,0.7708333333333334,Chicken|Curry_Sauce|Milk|Rice|Soft_Drink|Tea
+TX00431,IN_Bengaluru,Global popularity,0.25,0.25,0.08333333333333333,0.25,0.331015037593985,Bread|Chicken|Mineral_Water|Rice
+TX00431,IN_Bengaluru,Market popularity,0.25,0.5,0.16666666666666666,0.4077324383928644,0.4073886639676113,Chicken|Dessert|Rice|Soft_Drink|Tea
+TX00431,IN_Bengaluru,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5310150375939849,Chicken|Curry_Sauce|Mineral_Water|Rice|Soft_Drink|Tea
+TX00431,IN_Bengaluru,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.3226817042606516,Chicken|Curry_Sauce|Fruit|Milk|Mineral_Water|Rice
+TX00441,IN_Bengaluru,Global popularity,0,0,0.0,0,0.25,Bread|Mineral_Water|Rice
+TX00441,IN_Bengaluru,Market popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.375,Dessert|Rice|Soft_Drink|Tea
+TX00441,IN_Bengaluru,Market + basket,0,0.5,0.16666666666666666,0.31546487678572877,0.375,Dessert|Rice|Soft_Drink|Tea
+TX00441,IN_Bengaluru,Item cosine CF,0,1,0.3333333333333333,0.5654648767857288,0.41666666666666663,Chicken|Dessert|Rice|Sandwich|Soft_Drink|Tea
+TX00402,IN_Bengaluru,Global popularity,0,0,0.0,0,0.1513157894736842,Bread|Mineral_Water|Rice
+TX00402,IN_Bengaluru,Market popularity,0,0,0.0,0,0.2,Rice|Soft_Drink|Tea
+TX00402,IN_Bengaluru,Market + basket,0,0,0.0,0,0.20833333333333331,Milk|Rice|Soft_Drink|Tea
+TX00402,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.19642857142857142,Milk|Rice|Sandwich|Tea
+TX00433,IN_Bengaluru,Global popularity,0.25,0.25,0.08333333333333333,0.25,0.30256410256410254,Bread|Chicken|Mineral_Water|Rice
+TX00433,IN_Bengaluru,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.30637254901960786,Dessert|Rice|Soft_Drink|Tea
+TX00433,IN_Bengaluru,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.3022411616161616,Chicken|Curry_Sauce|Fruit|Rice|Soft_Drink|Tea
+TX00433,IN_Bengaluru,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.3013220439691028,Bread|Chicken|Curry_Sauce|Fruit|Rice
+TX00337,IN_Bengaluru,Global popularity,0.2,0.6,0.19999999999999998,0.452371901428583,0.44285714285714284,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00337,IN_Bengaluru,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.325,Dessert|Rice|Soft_Drink|Tea
+TX00337,IN_Bengaluru,Market + basket,0.2,0.2,0.06666666666666667,0.2,0.30436507936507934,Curry_Sauce|Mineral_Water|Rice|Soft_Drink|Tea
+TX00337,IN_Bengaluru,Item cosine CF,0.2,0.2,0.06666666666666667,0.2,0.31936507936507935,Curry_Sauce|Mineral_Water|Rice|Soft_Drink|Tea
+TX00450,IN_Bengaluru,Global popularity,0.4,0.6,0.19999999999999998,0.5261859507142915,0.5733333333333334,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00450,IN_Bengaluru,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.36333333333333334,Dessert|Rice|Soft_Drink|Tea
+TX00450,IN_Bengaluru,Market + basket,0.2,0.2,0.06666666666666667,0.2,0.39,Curry_Sauce|Rice|Soft_Drink|Tea
+TX00450,IN_Bengaluru,Item cosine CF,0.2,0.4,0.13333333333333333,0.3,0.4166666666666667,Curry_Sauce|Mineral_Water|Rice|Soft_Drink|Tea
+TX00411,IN_Bengaluru,Global popularity,0,0,0.0,0,0.10251322751322751,Bread|Mineral_Water|Rice
+TX00411,IN_Bengaluru,Market popularity,0,0,0.0,0,0.10434472934472934,Rice|Soft_Drink|Tea
+TX00411,IN_Bengaluru,Market + basket,0,0,0.0,0,0.1288156288156288,Mineral_Water|Rice|Soft_Drink|Tea
+TX00411,IN_Bengaluru,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.22008547008547008,Chicken|Curry_Sauce|Dessert|Milk|Mineral_Water|Rice
+TX00397,IN_Bengaluru,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.42314814814814816,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00397,IN_Bengaluru,Market popularity,0.16666666666666666,0.3333333333333333,0.1111111111111111,0.2718216255952429,0.37037037037037035,Chicken|Dessert|Rice|Soft_Drink|Tea
+TX00397,IN_Bengaluru,Market + basket,0.3333333333333333,0.5,0.16666666666666666,0.4384882922619096,0.49537037037037035,Chicken|Curry_Sauce|Dessert|Fruit|Rice|Soft_Drink|Tea
+TX00397,IN_Bengaluru,Item cosine CF,0.3333333333333333,0.5,0.16666666666666666,0.4166666666666667,0.4699074074074074,Chicken|Coffee|Curry_Sauce|Dessert|Fruit|Rice|Soft_Drink|Tea
+TX00364,IN_Bengaluru,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4222222222222222,Bread|Chicken|Mineral_Water|Rice
+TX00364,IN_Bengaluru,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4053030303030303,Dessert|Rice|Soft_Drink|Tea
+TX00364,IN_Bengaluru,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.5,Chicken|Curry_Sauce|Rice|Soft_Drink|Tea
+TX00364,IN_Bengaluru,Item cosine CF,0.3333333333333333,1,0.3333333333333333,0.7539531690476383,0.6666666666666666,Chicken|Coffee|Curry_Sauce|Rice|Sandwich|Soft_Drink|Tea|Yogurt
+TX00365,IN_Bengaluru,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.22685185185185186,Bread|Chicken|Mineral_Water|Rice
+TX00365,IN_Bengaluru,Market popularity,0,0,0.0,0,0.21666666666666667,Rice|Soft_Drink|Tea
+TX00365,IN_Bengaluru,Market + basket,0,0,0.0,0,0.15873015873015872,Rice|Soft_Drink|Tea
+TX00365,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.12554112554112554,Fruit|Milk|Rice|Soft_Drink|Tea
+TX00333,IN_Bengaluru,Global popularity,0.2,0.6,0.19999999999999998,0.452371901428583,0.42583333333333334,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00333,IN_Bengaluru,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.35,Dessert|Rice|Soft_Drink|Tea
+TX00333,IN_Bengaluru,Market + basket,0.2,0.4,0.13333333333333333,0.3,0.37333333333333335,Curry_Sauce|Milk|Rice|Soft_Drink|Tea
+TX00333,IN_Bengaluru,Item cosine CF,0.4,0.4,0.13333333333333333,0.4,0.54,Curry_Sauce|Milk|Rice|Soft_Drink|Tea
+TX00360,IN_Bengaluru,Global popularity,0,0.5,0.16666666666666666,0.25,0.20833333333333331,Bread|Chicken|Mineral_Water|Rice
+TX00360,IN_Bengaluru,Market popularity,0,0,0.0,0,0.08012820512820512,Rice|Soft_Drink|Tea
+TX00360,IN_Bengaluru,Market + basket,0,0,0.0,0,0.08391608391608392,Rice|Soft_Drink|Tea
+TX00360,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.0787878787878788,Fruit|Rice|Tea|Yogurt
+TX00439,IN_Bengaluru,Global popularity,0,0,0.0,0,0.08187134502923976,Bread|Mineral_Water|Rice
+TX00439,IN_Bengaluru,Market popularity,0,0,0.0,0,0.225,Rice|Soft_Drink|Tea
+TX00439,IN_Bengaluru,Market + basket,0,0,0.0,0,0.2,Milk|Rice|Soft_Drink|Tea
+TX00439,IN_Bengaluru,Item cosine CF,0,0.5,0.16666666666666666,0.25,0.26666666666666666,Curry_Sauce|Milk|Rice|Tea
+TX00315,IN_Bengaluru,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.5833333333333334,Bread|Chicken|Mineral_Water|Rice
+TX00315,IN_Bengaluru,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.5625,Dessert|Rice|Soft_Drink|Tea
+TX00315,IN_Bengaluru,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5555555555555556,Chicken|Curry_Sauce|Rice|Sandwich|Soft_Drink|Tea
+TX00315,IN_Bengaluru,Item cosine CF,0,0.5,0.16666666666666666,0.25,0.2222222222222222,Chicken|Curry_Sauce|Rice|Sandwich|Soft_Drink|Tea
+TX00403,IN_Bengaluru,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.35,Bread|Chicken|Mineral_Water|Rice
+TX00403,IN_Bengaluru,Market popularity,0,0.5,0.16666666666666666,0.25,0.25,Dessert|Rice|Soft_Drink|Tea
+TX00403,IN_Bengaluru,Market + basket,0.5,1,0.3333333333333333,0.75,0.6666666666666666,Mineral_Water|Rice|Soft_Drink|Tea
+TX00403,IN_Bengaluru,Item cosine CF,1,1,0.3333333333333333,1.0,1.0,Fruit|Mineral_Water|Rice|Soft_Drink|Tea
+TX00363,IN_Bengaluru,Global popularity,0,0,0.0,0,0.11076388888888888,Bread|Mineral_Water|Rice
+TX00363,IN_Bengaluru,Market popularity,0,0.5,0.16666666666666666,0.2827324383928644,0.25,Chicken|Dessert|Rice|Soft_Drink|Tea
+TX00363,IN_Bengaluru,Market + basket,0,0.25,0.08333333333333333,0.15773243839286438,0.20637254901960783,Curry_Sauce|Rice|Soft_Drink|Tea
+TX00363,IN_Bengaluru,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.32819794584500467,Bread|Curry_Sauce|Milk|Soft_Drink|Tea
+TX00396,IN_Bengaluru,Global popularity,0,0.5,0.16666666666666666,0.2827324383928644,0.2667748917748918,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00396,IN_Bengaluru,Market popularity,0,0,0.0,0,0.19285714285714287,Rice|Soft_Drink|Tea
+TX00396,IN_Bengaluru,Market + basket,0,0,0.0,0,0.14208683473389355,Rice|Soft_Drink|Tea
+TX00396,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.09625350140056022,Fruit|Milk|Rice|Soft_Drink|Tea
+TX00420,IN_Bengaluru,Global popularity,0,0,0.0,0,0.10795454545454546,Bread|Mineral_Water|Rice
+TX00420,IN_Bengaluru,Market popularity,0,0,0.0,0,0.10416666666666666,Rice|Soft_Drink|Tea
+TX00420,IN_Bengaluru,Market + basket,0,0,0.0,0,0.08712121212121213,Coffee|Curry_Sauce|Rice|Soft_Drink|Tea
+TX00420,IN_Bengaluru,Item cosine CF,0,0,0.0,0,0.06458333333333333,Chicken|Coffee|Curry_Sauce|Dessert|Rice|Soft_Drink
+TX00260,JP_Tokyo,Global popularity,0,0,0.0,0,0.25,Bread|Mineral_Water|Rice
+TX00260,JP_Tokyo,Market popularity,0,0,0.0,0,0.2,Eggs|Rice|Soft_Drink
+TX00260,JP_Tokyo,Market + basket,0,0,0.0,0,0.18333333333333335,Mineral_Water|Rice|Soft_Drink
+TX00260,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.17142857142857143,Fruit|Mineral_Water|Rice|Soft_Drink
+TX00251,JP_Tokyo,Global popularity,0,0,0.0,0,0.12777777777777777,Bread|Mineral_Water|Rice
+TX00251,JP_Tokyo,Market popularity,0,0,0.0,0,0.09786324786324786,Eggs|Rice|Soft_Drink
+TX00251,JP_Tokyo,Market + basket,0,0,0.0,0,0.12980769230769232,Dessert|Rice|Soft_Drink|Tea
+TX00251,JP_Tokyo,Item cosine CF,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.3194444444444444,Chicken|Milk|Pasta|Rice|Soft_Drink|Tea
+TX00263,JP_Tokyo,Global popularity,0,0.5,0.16666666666666666,0.25,0.22916666666666666,Bread|Chicken|Mineral_Water|Rice
+TX00263,JP_Tokyo,Market popularity,0,0,0.0,0,0.125,Eggs|Rice|Soft_Drink
+TX00263,JP_Tokyo,Market + basket,0,0,0.0,0,0.07179487179487179,Chicken|Eggs|Rice|Soft_Drink
+TX00263,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.054093567251461985,Butter|Chicken|Instant_Noodles|Mineral_Water|Rice
+TX00272,JP_Tokyo,Global popularity,0,0,0.0,0,0.07291666666666666,Bread|Mineral_Water|Rice
+TX00272,JP_Tokyo,Market popularity,0,0,0.0,0,0.07692307692307693,Eggs|Rice|Soft_Drink
+TX00272,JP_Tokyo,Market + basket,0,0,0.0,0,0.07142857142857142,Coffee|Dessert|Rice|Soft_Drink
+TX00272,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.06477732793522267,Coffee|Curry_Sauce|Dessert|Instant_Noodles|Milk
+TX00194,JP_Tokyo,Global popularity,0,0.16666666666666666,0.05555555555555555,0.10515495892857625,0.20747955747955749,Bread|Chicken|Mineral_Water|Rice
+TX00194,JP_Tokyo,Market popularity,0,0.3333333333333333,0.1111111111111111,0.18848829226190958,0.22964519140989728,Coffee|Eggs|Rice|Soft_Drink|Tea
+TX00194,JP_Tokyo,Market + basket,0,0.16666666666666666,0.05555555555555555,0.10515495892857625,0.20347222222222222,Chicken|Dessert|Eggs|Rice|Soft_Drink|Tea
+TX00194,JP_Tokyo,Item cosine CF,0,0.16666666666666666,0.05555555555555555,0.08333333333333333,0.17413003663003662,Chicken|Dessert|Eggs|Milk|Rice|Soft_Drink|Tea
+TX00241,JP_Tokyo,Global popularity,0,0.2,0.06666666666666667,0.1,0.21666666666666667,Bread|Chicken|Mineral_Water|Rice
+TX00241,JP_Tokyo,Market popularity,0,0.6,0.19999999999999998,0.352371901428583,0.3288888888888889,Chicken|Coffee|Eggs|Rice|Soft_Drink|Tea
+TX00241,JP_Tokyo,Market + basket,0,0.4,0.13333333333333333,0.252371901428583,0.2841269841269841,Chicken|Coffee|Eggs|Mineral_Water|Rice|Soft_Drink
+TX00241,JP_Tokyo,Item cosine CF,0,0.2,0.06666666666666667,0.1,0.17333333333333334,Chicken|Fruit|Milk|Mineral_Water|Rice|Soft_Drink
+TX00292,JP_Tokyo,Global popularity,0,0,0.0,0,0.1046626984126984,Bread|Mineral_Water|Rice
+TX00292,JP_Tokyo,Market popularity,0,0.25,0.08333333333333333,0.125,0.15606060606060607,Coffee|Eggs|Rice|Soft_Drink
+TX00292,JP_Tokyo,Market + basket,0,0,0.0,0,0.10844155844155845,Dessert|Mineral_Water|Rice|Soft_Drink|Tea
+TX00292,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.12577838827838828,Dessert|Mineral_Water|Rice|Soft_Drink
+TX00167,JP_Tokyo,Global popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.2777777777777778,Bread|Chicken|Mineral_Water|Rice
+TX00167,JP_Tokyo,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.3055555555555556,Coffee|Eggs|Rice|Soft_Drink
+TX00167,JP_Tokyo,Market + basket,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.25555555555555554,Chicken|Eggs|Mineral_Water|Rice|Soft_Drink
+TX00167,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.13863636363636364,Chicken|Eggs|Fruit|Mineral_Water|Rice
+TX00250,JP_Tokyo,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.5384615384615384,Bread|Chicken|Mineral_Water|Rice
+TX00250,JP_Tokyo,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.5333333333333333,Coffee|Eggs|Rice|Soft_Drink
+TX00250,JP_Tokyo,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5416666666666666,Bread|Eggs|Fruit|Rice|Soft_Drink
+TX00250,JP_Tokyo,Item cosine CF,0.5,0.5,0.16666666666666666,0.5,0.625,Bread|Dates|Fruit|Rice|Soft_Drink
+TX00296,JP_Tokyo,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.5,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00296,JP_Tokyo,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.43333333333333335,Coffee|Eggs|Rice|Soft_Drink
+TX00296,JP_Tokyo,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.41428571428571426,Bread|Coffee|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00296,JP_Tokyo,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.25132275132275134,Bread|Coffee|Fruit|Rice|Soft_Drink
+TX00262,JP_Tokyo,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.625,Bread|Chicken|Mineral_Water|Rice
+TX00262,JP_Tokyo,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.625,Coffee|Eggs|Rice|Soft_Drink
+TX00262,JP_Tokyo,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.55,Bread|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00262,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.16666666666666666,Bread|Fruit|Mineral_Water|Soft_Drink
+TX00299,JP_Tokyo,Global popularity,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.6851851851851852,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00299,JP_Tokyo,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4084967320261438,Coffee|Eggs|Rice|Soft_Drink
+TX00299,JP_Tokyo,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4064327485380117,Chicken|Eggs|Fruit|Rice|Soft_Drink
+TX00299,JP_Tokyo,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.16198830409356724,Bread|Chicken|Dessert|Fruit|Rice|Soft_Drink
+TX00156,JP_Tokyo,Global popularity,0,0,0.0,0,0.1191919191919192,Bread|Mineral_Water|Rice
+TX00156,JP_Tokyo,Market popularity,0,0,0.0,0,0.12222222222222222,Eggs|Rice|Soft_Drink
+TX00156,JP_Tokyo,Market + basket,0,0,0.0,0,0.10103785103785104,Dessert|Mineral_Water|Rice|Soft_Drink
+TX00156,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.08306878306878307,Curry_Sauce|Fruit|Instant_Noodles|Milk|Mineral_Water|Rice|Soft_Drink
+TX00210,JP_Tokyo,Global popularity,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00210,JP_Tokyo,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4666666666666667,Coffee|Eggs|Rice|Soft_Drink
+TX00210,JP_Tokyo,Market + basket,0.3333333333333333,1,0.3333333333333333,0.7103099178571525,0.6111111111111112,Bread|Chicken|Fruit|Mineral_Water|Rice|Soft_Drink|Tea
+TX00210,JP_Tokyo,Item cosine CF,0,0.6666666666666666,0.2222222222222222,0.420619835714305,0.4166666666666667,Bread|Chicken|Dessert|Fruit|Rice|Soft_Drink|Tea
+TX00219,JP_Tokyo,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.44047619047619047,Bread|Chicken|Mineral_Water|Rice
+TX00219,JP_Tokyo,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.43333333333333335,Coffee|Eggs|Rice|Soft_Drink
+TX00219,JP_Tokyo,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4351851851851852,Chicken|Coffee|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00219,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.15849673202614378,Chicken|Fruit|Milk|Mineral_Water|Soft_Drink
+TX00193,JP_Tokyo,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.43333333333333335,Bread|Chicken|Mineral_Water|Rice
+TX00193,JP_Tokyo,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4342105263157895,Coffee|Eggs|Rice|Soft_Drink
+TX00193,JP_Tokyo,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4097222222222222,Coffee|Eggs|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00193,JP_Tokyo,Item cosine CF,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4126984126984127,Bread|Chicken|Coffee|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00172,JP_Tokyo,Global popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.20404040404040402,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00172,JP_Tokyo,Market popularity,0,0,0.0,0,0.1542483660130719,Eggs|Rice|Soft_Drink
+TX00172,JP_Tokyo,Market + basket,0,0,0.0,0,0.15179110105580695,Eggs|Rice|Soft_Drink
+TX00172,JP_Tokyo,Item cosine CF,0,0.16666666666666666,0.05555555555555555,0.10515495892857625,0.1782925407925408,Chicken|Eggs|Milk|Mineral_Water|Rice|Soft_Drink
+TX00274,JP_Tokyo,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.3214285714285714,Bread|Chicken|Mineral_Water|Rice
+TX00274,JP_Tokyo,Market popularity,0,0,0.0,0,0.11688311688311688,Eggs|Rice|Soft_Drink
+TX00274,JP_Tokyo,Market + basket,0,0,0.0,0,0.10101010101010101,Coffee|Rice|Soft_Drink|Tea
+TX00274,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.08846153846153847,Dessert|Fruit|Rice|Sandwich|Soft_Drink|Tea
+TX00176,JP_Tokyo,Global popularity,0.8,0.8,0.26666666666666666,0.8,0.8222222222222222,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00176,JP_Tokyo,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.35333333333333333,Coffee|Eggs|Rice|Soft_Drink
+TX00176,JP_Tokyo,Market + basket,0.2,0.4,0.13333333333333333,0.3,0.37857142857142856,Chicken|Dessert|Eggs|Fruit|Rice|Soft_Drink
+TX00176,JP_Tokyo,Item cosine CF,0.2,0.4,0.13333333333333333,0.3261859507142915,0.42857142857142855,Chicken|Dessert|Eggs|Fruit|Rice|Soft_Drink|Tea
+TX00285,JP_Tokyo,Global popularity,0,0.2,0.06666666666666667,0.1,0.16996031746031745,Bread|Chicken|Mineral_Water|Rice
+TX00285,JP_Tokyo,Market popularity,0,0.2,0.06666666666666667,0.1261859507142915,0.19047619047619047,Coffee|Eggs|Rice|Soft_Drink
+TX00285,JP_Tokyo,Market + basket,0,0.2,0.06666666666666667,0.1261859507142915,0.17873015873015874,Chicken|Eggs|Rice|Soft_Drink
+TX00285,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.11619047619047619,Chicken|Eggs|Rice
+TX00243,JP_Tokyo,Global popularity,0.25,0.25,0.08333333333333333,0.25,0.3345238095238095,Bread|Chicken|Mineral_Water|Rice
+TX00243,JP_Tokyo,Market popularity,0.25,0.5,0.16666666666666666,0.375,0.3787878787878788,Coffee|Eggs|Rice|Soft_Drink|Tea
+TX00243,JP_Tokyo,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.34195804195804197,Bread|Dessert|Eggs|Instant_Noodles|Rice|Soft_Drink
+TX00243,JP_Tokyo,Item cosine CF,0,0.25,0.08333333333333333,0.15773243839286438,0.196875,Bread|Fruit|Instant_Noodles|Milk|Rice|Soft_Drink
+TX00182,JP_Tokyo,Global popularity,0,0.42857142857142855,0.14285714285714285,0.21428571428571427,0.25,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00182,JP_Tokyo,Market popularity,0,0.5714285714285714,0.19047619047619047,0.2857142857142857,0.2704081632653061,Chicken|Coffee|Eggs|Mineral_Water|Rice|Soft_Drink|Tea
+TX00182,JP_Tokyo,Market + basket,0,0,0.0,0,0.23469387755102042,Mineral_Water|Rice|Soft_Drink
+TX00182,JP_Tokyo,Item cosine CF,0,0.14285714285714285,0.047619047619047616,0.07142857142857142,0.21904761904761905,Fruit|Mineral_Water|Rice|Soft_Drink
+TX00240,JP_Tokyo,Global popularity,0,0,0.0,0,0.08888888888888888,Bread|Mineral_Water|Rice
+TX00240,JP_Tokyo,Market popularity,0,0,0.0,0,0.07936507936507936,Eggs|Rice|Soft_Drink
+TX00240,JP_Tokyo,Market + basket,0,0,0.0,0,0.06926406926406926,Chicken|Eggs|Rice|Soft_Drink
+TX00240,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.06227106227106227,Chicken|Instant_Noodles|Milk|Mineral_Water|Rice|Soup
+TX00173,JP_Tokyo,Global popularity,0.16666666666666666,0.5,0.16666666666666666,0.35515495892857624,0.3622685185185185,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00173,JP_Tokyo,Market popularity,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.3055555555555555,Coffee|Eggs|Rice|Soft_Drink
+TX00173,JP_Tokyo,Market + basket,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.27705627705627706,Chicken|Eggs|Mineral_Water|Rice|Soft_Drink
+TX00173,JP_Tokyo,Item cosine CF,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.2722222222222222,Chicken|Eggs|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00204,JP_Tokyo,Global popularity,0.25,0.5,0.16666666666666666,0.375,0.4083333333333333,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00204,JP_Tokyo,Market popularity,0.25,0.5,0.16666666666666666,0.375,0.43154761904761907,Coffee|Eggs|Rice|Soft_Drink|Tea
+TX00204,JP_Tokyo,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.35714285714285715,Dessert|Eggs|Mineral_Water|Rice|Soft_Drink
+TX00204,JP_Tokyo,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.3586309523809524,Bread|Dessert|Eggs|Fruit|Rice|Soft_Drink
+TX00180,JP_Tokyo,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.28125,Bread|Chicken|Mineral_Water|Rice
+TX00180,JP_Tokyo,Market popularity,0,0,0.0,0,0.10989010989010989,Eggs|Rice|Soft_Drink
+TX00180,JP_Tokyo,Market + basket,0,0,0.0,0,0.08333333333333334,Dessert|Rice|Soft_Drink|Tea
+TX00180,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.06458333333333333,Dessert|Fruit|Instant_Noodles|Milk|Tea
+TX00161,JP_Tokyo,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.25132275132275134,Bread|Chicken|Mineral_Water|Rice
+TX00161,JP_Tokyo,Market popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.19999999999999998,Coffee|Eggs|Rice|Soft_Drink
+TX00161,JP_Tokyo,Market + basket,0,0,0.0,0,0.12261904761904761,Coffee|Dessert|Rice|Soft_Drink|Tea
+TX00161,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.10067340067340068,Dessert|Fruit|Rice|Sandwich|Soft_Drink
+TX00163,JP_Tokyo,Global popularity,0,0,0.0,0,0.13125,Bread|Mineral_Water|Rice
+TX00163,JP_Tokyo,Market popularity,0,0,0.0,0,0.13846153846153847,Eggs|Rice|Soft_Drink
+TX00163,JP_Tokyo,Market + basket,0,0,0.0,0,0.14166666666666666,Dessert|Mineral_Water|Rice|Soft_Drink
+TX00163,JP_Tokyo,Item cosine CF,0,0,0.0,0,0.12698412698412698,Dessert|Fruit|Instant_Noodles|Milk|Mineral_Water|Soft_Drink
+TX00207,JP_Tokyo,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.40555555555555556,Bread|Chicken|Mineral_Water|Rice
+TX00207,JP_Tokyo,Market popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.4619883040935672,Coffee|Eggs|Rice|Soft_Drink|Tea
+TX00207,JP_Tokyo,Market + basket,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.4652777777777778,Bread|Coffee|Eggs|Rice|Soft_Drink
+TX00207,JP_Tokyo,Item cosine CF,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.46825396825396826,Bread|Chicken|Coffee|Eggs|Fruit|Rice|Sandwich|Soft_Drink
+TX00159,JP_Tokyo,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4722222222222222,Bread|Chicken|Mineral_Water|Rice
+TX00159,JP_Tokyo,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.45,Coffee|Eggs|Rice|Soft_Drink
+TX00159,JP_Tokyo,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4222222222222222,Coffee|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00159,JP_Tokyo,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.19999999999999998,Coffee|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00073,KR_Seoul,Global popularity,0.4,0.6,0.19999999999999998,0.5261859507142915,0.5353846153846153,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00073,KR_Seoul,Market popularity,0.6,0.6,0.19999999999999998,0.6,0.6566666666666666,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00073,KR_Seoul,Market + basket,0.4,0.6,0.19999999999999998,0.5261859507142915,0.5467532467532468,Chicken|Dumplings|Fruit|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00073,KR_Seoul,Item cosine CF,0.4,0.4,0.13333333333333333,0.4,0.47833333333333333,Chicken|Dumplings|Fruit|Rice|Sandwich|Soft_Drink
+TX00065,KR_Seoul,Global popularity,0.25,0.25,0.08333333333333333,0.25,0.32897727272727273,Bread|Chicken|Mineral_Water|Rice
+TX00065,KR_Seoul,Market popularity,0.25,0.25,0.08333333333333333,0.25,0.3114177489177489,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00065,KR_Seoul,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.3092948717948718,Chicken|Dumplings|Mineral_Water|Rice|Soft_Drink
+TX00065,KR_Seoul,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.3257783882783883,Chicken|Dumplings|Mineral_Water|Rice|Soft_Drink
+TX00119,KR_Seoul,Global popularity,0.2,0.2,0.06666666666666667,0.2,0.34176470588235297,Bread|Chicken|Mineral_Water|Rice
+TX00119,KR_Seoul,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.3231818181818182,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00119,KR_Seoul,Market + basket,0.2,0.2,0.06666666666666667,0.2,0.3138888888888889,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00119,KR_Seoul,Item cosine CF,0,0.2,0.06666666666666667,0.1261859507142915,0.2307936507936508,Bread|Chicken|Mineral_Water|Rice|Soft_Drink
+TX00009,KR_Seoul,Global popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4722222222222222,Bread|Chicken|Mineral_Water|Rice
+TX00009,KR_Seoul,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4256410256410256,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00009,KR_Seoul,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4145299145299145,Chicken|Dumplings|Mineral_Water|Rice|Soft_Drink
+TX00009,KR_Seoul,Item cosine CF,0,0,0.0,0,0.1272727272727273,Chicken|Coffee|Dumplings|Eggs|Mineral_Water|Soft_Drink
+TX00058,KR_Seoul,Global popularity,1,1,0.3333333333333333,1.0,1.0,Bread|Chicken|Mineral_Water|Rice
+TX00058,KR_Seoul,Market popularity,0.5,1,0.3333333333333333,0.8154648767857288,0.75,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00058,KR_Seoul,Market + basket,0.5,1,0.3333333333333333,0.75,0.6666666666666666,Chicken|Dumplings|Mineral_Water|Rice|Tea
+TX00058,KR_Seoul,Item cosine CF,0,0.5,0.16666666666666666,0.31546487678572877,0.375,Chicken|Dumplings|Fruit|Rice|Tea
+TX00096,KR_Seoul,Global popularity,0,0.5,0.16666666666666666,0.25,0.19444444444444442,Bread|Chicken|Mineral_Water|Rice
+TX00096,KR_Seoul,Market popularity,0,0,0.0,0,0.07380952380952381,Chicken|Mineral_Water|Rice
+TX00096,KR_Seoul,Market + basket,0,0,0.0,0,0.05505952380952381,Chicken|Instant_Noodles|Rice|Soft_Drink
+TX00096,KR_Seoul,Item cosine CF,0,0,0.0,0,0.05952380952380952,Coffee|Dessert|Instant_Noodles|Milk|Sandwich
+TX00132,KR_Seoul,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.5277777777777778,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00132,KR_Seoul,Market popularity,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00132,KR_Seoul,Market + basket,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.75,Chicken|Dumplings|Fruit|Mineral_Water|Rice
+TX00132,KR_Seoul,Item cosine CF,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7142857142857143,Chicken|Dumplings|Mineral_Water|Rice|Sandwich
+TX00129,KR_Seoul,Global popularity,0.2,0.2,0.06666666666666667,0.2,0.2972222222222222,Bread|Chicken|Mineral_Water|Rice
+TX00129,KR_Seoul,Market popularity,0.2,0.2,0.06666666666666667,0.2,0.39,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00129,KR_Seoul,Market + basket,0.2,0.2,0.06666666666666667,0.2,0.39,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00129,KR_Seoul,Item cosine CF,0.2,0.2,0.06666666666666667,0.2,0.3388888888888889,Chicken|Eggs|Mineral_Water|Rice|Soft_Drink|Soup
+TX00060,KR_Seoul,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5416666666666666,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00060,KR_Seoul,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4166666666666667,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00060,KR_Seoul,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.38675213675213677,Chicken|Dumplings|Kimchi|Mineral_Water|Rice
+TX00060,KR_Seoul,Item cosine CF,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.37858220211161386,Chicken|Dumplings|Instant_Noodles|Milk|Rice|Soup
+TX00023,KR_Seoul,Global popularity,0,0,0.0,0,0.16125541125541126,Bread|Mineral_Water|Rice
+TX00023,KR_Seoul,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.23992673992673993,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00023,KR_Seoul,Market + basket,0,0,0.0,0,0.12751322751322752,Bread|Dumplings|Rice|Soft_Drink
+TX00023,KR_Seoul,Item cosine CF,0,0,0.0,0,0.07380952380952381,Bread|Dumplings|Eggs|Rice|Soft_Drink
+TX00045,KR_Seoul,Global popularity,0,0,0.0,0,0.09659945317840055,Bread|Mineral_Water|Rice
+TX00045,KR_Seoul,Market popularity,0,0,0.0,0,0.1384920634920635,Chicken|Mineral_Water|Rice
+TX00045,KR_Seoul,Market + basket,0,0.5,0.16666666666666666,0.2827324383928644,0.2667748917748918,Chicken|Instant_Noodles|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00045,KR_Seoul,Item cosine CF,0.25,0.75,0.25,0.5327324383928644,0.48333333333333334,Bread|Eggs|Fruit|Instant_Noodles|Kimchi|Rice|Soft_Drink|Tea
+TX00046,KR_Seoul,Global popularity,0,0,0.0,0,0.10252525252525252,Bread|Mineral_Water|Rice
+TX00046,KR_Seoul,Market popularity,0,0,0.0,0,0.18888888888888888,Chicken|Mineral_Water|Rice
+TX00046,KR_Seoul,Market + basket,0,0,0.0,0,0.14417989417989419,Chicken|Instant_Noodles|Mineral_Water|Rice|Tea
+TX00046,KR_Seoul,Item cosine CF,0,0,0.0,0,0.13397435897435897,Instant_Noodles|Mineral_Water|Rice|Soup|Tea
+TX00104,KR_Seoul,Global popularity,0,0.6666666666666666,0.2222222222222222,0.3333333333333333,0.2698412698412698,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00104,KR_Seoul,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.23703703703703705,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00104,KR_Seoul,Market + basket,0,0,0.0,0,0.14047619047619048,Dumplings|Instant_Noodles|Mineral_Water|Rice|Soft_Drink
+TX00104,KR_Seoul,Item cosine CF,0,0,0.0,0,0.10669191919191919,Dumplings|Instant_Noodles|Mineral_Water|Rice|Soft_Drink|Yogurt
+TX00106,KR_Seoul,Global popularity,0,0.16666666666666666,0.05555555555555555,0.10515495892857625,0.20747955747955749,Bread|Chicken|Mineral_Water|Rice
+TX00106,KR_Seoul,Market popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.20238095238095238,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00106,KR_Seoul,Market + basket,0,0.16666666666666666,0.05555555555555555,0.10515495892857625,0.2013888888888889,Chicken|Kimchi|Mineral_Water|Rice|Tea
+TX00106,KR_Seoul,Item cosine CF,0,0.16666666666666666,0.05555555555555555,0.08333333333333333,0.1574074074074074,Chicken|Dessert|Kimchi|Rice|Soft_Drink|Tea
+TX00143,KR_Seoul,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.5384615384615384,Bread|Chicken|Mineral_Water|Rice
+TX00143,KR_Seoul,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.5384615384615384,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00143,KR_Seoul,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5357142857142857,Chicken|Dumplings|Mineral_Water|Rice
+TX00143,KR_Seoul,Item cosine CF,0,0.5,0.16666666666666666,0.31546487678572877,0.28846153846153844,Bread|Chicken|Dumplings|Fruit|Mineral_Water|Rice
+TX00124,KR_Seoul,Global popularity,0.14285714285714285,0.7142857142857143,0.2380952380952381,0.4472756790816368,0.4017857142857143,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00124,KR_Seoul,Market popularity,0.14285714285714285,0.5714285714285714,0.19047619047619047,0.35714285714285715,0.35714285714285715,Chicken|Dumplings|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00124,KR_Seoul,Market + basket,0.2857142857142857,0.2857142857142857,0.09523809523809523,0.2857142857142857,0.40153061224489794,Chicken|Instant_Noodles|Mineral_Water|Rice|Soft_Drink
+TX00124,KR_Seoul,Item cosine CF,0.14285714285714285,0.2857142857142857,0.09523809523809523,0.23298996479592252,0.30493197278911566,Chicken|Eggs|Instant_Noodles|Milk|Mineral_Water|Rice|Soft_Drink
+TX00084,KR_Seoul,Global popularity,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.23900772430184195,Bread|Chicken|Mineral_Water|Rice
+TX00084,KR_Seoul,Market popularity,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.3092261904761905,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00084,KR_Seoul,Market + basket,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.29379863056333644,Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00084,KR_Seoul,Item cosine CF,0.16666666666666666,0.16666666666666666,0.05555555555555555,0.16666666666666666,0.2891690009337068,Bread|Chicken|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00062,KR_Seoul,Global popularity,0,0,0.0,0,0.175,Bread|Mineral_Water|Rice
+TX00062,KR_Seoul,Market popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.2916666666666667,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00062,KR_Seoul,Market + basket,0,0,0.0,0,0.14166666666666666,Dumplings|Kimchi|Mineral_Water|Rice|Tea
+TX00062,KR_Seoul,Item cosine CF,0,0,0.0,0,0.08846153846153847,Dumplings|Instant_Noodles|Kimchi|Mineral_Water|Rice|Tea
+TX00112,KR_Seoul,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.3125,Bread|Chicken|Mineral_Water|Rice
+TX00112,KR_Seoul,Market popularity,0,0.5,0.16666666666666666,0.25,0.2121212121212121,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00112,KR_Seoul,Market + basket,0,0,0.0,0,0.14545454545454545,Chicken|Instant_Noodles|Rice|Soft_Drink|Tea
+TX00112,KR_Seoul,Item cosine CF,0,0,0.0,0,0.10096153846153846,Chicken|Instant_Noodles|Rice|Soft_Drink|Tea
+TX00095,KR_Seoul,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.3125,Bread|Chicken|Mineral_Water|Rice
+TX00095,KR_Seoul,Market popularity,0,0.5,0.16666666666666666,0.25,0.2121212121212121,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00095,KR_Seoul,Market + basket,0,0,0.0,0,0.14545454545454545,Chicken|Instant_Noodles|Rice|Soft_Drink|Tea
+TX00095,KR_Seoul,Item cosine CF,0,0,0.0,0,0.10096153846153846,Chicken|Instant_Noodles|Rice|Soft_Drink|Tea
+TX00077,KR_Seoul,Global popularity,0,0,0.0,0,0.11746570423041011,Bread|Mineral_Water|Rice
+TX00077,KR_Seoul,Market popularity,0,0,0.0,0,0.12222222222222223,Chicken|Mineral_Water|Rice
+TX00077,KR_Seoul,Market + basket,0,0,0.0,0,0.11323953823953824,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00077,KR_Seoul,Item cosine CF,0,0,0.0,0,0.09515762015762017,Coffee|Eggs|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00003,KR_Seoul,Global popularity,0.25,0.5,0.16666666666666666,0.375,0.36921850079744817,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00003,KR_Seoul,Market popularity,0.5,0.75,0.25,0.625,0.6333333333333333,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00003,KR_Seoul,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.6125,Chicken|Dumplings|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00003,KR_Seoul,Item cosine CF,0.25,0.5,0.16666666666666666,0.4077324383928644,0.46875,Chicken|Dumplings|Eggs|Fruit|Mineral_Water|Rice|Soft_Drink
+TX00086,KR_Seoul,Global popularity,0.16666666666666666,0.3333333333333333,0.1111111111111111,0.25,0.3472222222222222,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00086,KR_Seoul,Market popularity,0.3333333333333333,0.5,0.16666666666666666,0.4384882922619096,0.4876984126984127,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00086,KR_Seoul,Market + basket,0.3333333333333333,0.5,0.16666666666666666,0.4384882922619096,0.4818181818181818,Chicken|Dumplings|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00086,KR_Seoul,Item cosine CF,0.16666666666666666,0.5,0.16666666666666666,0.35515495892857624,0.37996031746031744,Chicken|Dessert|Dumplings|Mineral_Water|Rice|Soft_Drink|Soup|Tea
+TX00053,KR_Seoul,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.47474747474747475,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00053,KR_Seoul,Market popularity,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7222222222222222,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00053,KR_Seoul,Market + basket,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7,Chicken|Dumplings|Fruit|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00053,KR_Seoul,Item cosine CF,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.6904761904761905,Chicken|Dumplings|Kimchi|Mineral_Water|Rice|Sandwich|Soft_Drink
+TX00070,KR_Seoul,Global popularity,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5,0.5277777777777778,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00070,KR_Seoul,Market popularity,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00070,KR_Seoul,Market + basket,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.75,Chicken|Dumplings|Fruit|Mineral_Water|Rice
+TX00070,KR_Seoul,Item cosine CF,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7142857142857143,Chicken|Dumplings|Mineral_Water|Rice|Sandwich
+TX00034,KR_Seoul,Global popularity,0,0.4,0.13333333333333333,0.2261859507142915,0.21428571428571427,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00034,KR_Seoul,Market popularity,0,0.6,0.19999999999999998,0.352371901428583,0.30333333333333334,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink|Tea
+TX00034,KR_Seoul,Market + basket,0,0.4,0.13333333333333333,0.252371901428583,0.2853846153846154,Chicken|Dumplings|Fruit|Kimchi|Rice|Tea
+TX00034,KR_Seoul,Item cosine CF,0,0,0.0,0,0.1753846153846154,Dumplings|Fruit|Rice|Tea
+TX00024,KR_Seoul,Global popularity,0,0.5,0.16666666666666666,0.25,0.29166666666666663,Bread|Chicken|Mineral_Water|Rice
+TX00024,KR_Seoul,Market popularity,0,0,0.0,0,0.1388888888888889,Chicken|Mineral_Water|Rice
+TX00024,KR_Seoul,Market + basket,0,0,0.0,0,0.0787878787878788,Chicken|Instant_Noodles|Mineral_Water|Rice|Soft_Drink
+TX00024,KR_Seoul,Item cosine CF,0,0,0.0,0,0.06904761904761905,Coffee|Eggs|Instant_Noodles|Milk|Mineral_Water|Soft_Drink
+TX00135,KR_Seoul,Global popularity,1,1,0.3333333333333333,1.0,1.0,Bread|Chicken|Mineral_Water|Rice
+TX00135,KR_Seoul,Market popularity,0.5,1,0.3333333333333333,0.8154648767857288,0.75,Chicken|Mineral_Water|Rice|Soft_Drink
+TX00135,KR_Seoul,Market + basket,0.5,1,0.3333333333333333,0.75,0.6666666666666666,Chicken|Dumplings|Mineral_Water|Rice|Tea
+TX00135,KR_Seoul,Item cosine CF,0,0.5,0.16666666666666666,0.31546487678572877,0.375,Chicken|Dumplings|Fruit|Rice|Tea
+TX00041,KR_Seoul,Global popularity,0.25,0.5,0.16666666666666666,0.4077324383928644,0.4567307692307692,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00041,KR_Seoul,Market popularity,0.25,0.5,0.16666666666666666,0.375,0.3802083333333333,Chicken|Kimchi|Mineral_Water|Rice|Soft_Drink
+TX00041,KR_Seoul,Market + basket,0.25,0.25,0.08333333333333333,0.25,0.35133928571428574,Chicken|Dumplings|Instant_Noodles|Mineral_Water|Rice
+TX00041,KR_Seoul,Item cosine CF,0.25,0.25,0.08333333333333333,0.25,0.3273809523809524,Chicken|Dumplings|Milk|Mineral_Water|Rice
+TX00081,KR_Seoul,Global popularity,0,0,0.0,0,0.10714285714285714,Bread|Mineral_Water|Rice
+TX00081,KR_Seoul,Market popularity,0,0,0.0,0,0.25,Chicken|Mineral_Water|Rice
+TX00081,KR_Seoul,Market + basket,0,0,0.0,0,0.11805555555555555,Eggs|Instant_Noodles|Rice|Tea
+TX00081,KR_Seoul,Item cosine CF,0,0,0.0,0,0.075,Dessert|Eggs|Instant_Noodles|Rice|Tea
+TX00599,TR_Istanbul,Global popularity,0.25,0.25,0.08333333333333333,0.25,0.3375,Bread|Chicken|Mineral_Water|Rice
+TX00599,TR_Istanbul,Market popularity,0,0,0.0,0,0.11623931623931624,Bread|Mineral_Water|Tea
+TX00599,TR_Istanbul,Market + basket,0,0.25,0.08333333333333333,0.125,0.15625,Bread|Chicken|Rice|Tea
+TX00599,TR_Istanbul,Item cosine CF,0,0.5,0.16666666666666666,0.2827324383928644,0.2583333333333333,Bread|Cheese|Chicken|Coffee|Dessert|Eggs|Rice|Tea
+TX00589,TR_Istanbul,Global popularity,0,0,0.0,0,0.09821428571428571,Bread|Mineral_Water|Rice
+TX00589,TR_Istanbul,Market popularity,0,0,0.0,0,0.14285714285714285,Bread|Mineral_Water|Tea
+TX00589,TR_Istanbul,Market + basket,0,0,0.0,0,0.13392857142857142,Bread|Chicken|Coffee|Mineral_Water|Tea
+TX00589,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.11805555555555555,Bread|Coffee|Dates|Tea|Yogurt
+TX00529,TR_Istanbul,Global popularity,0,0.6666666666666666,0.2222222222222222,0.3333333333333333,0.2777777777777778,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00529,TR_Istanbul,Market popularity,0,0.6666666666666666,0.2222222222222222,0.37697658452381916,0.34444444444444444,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00529,TR_Istanbul,Market + basket,0,0,0.0,0,0.20555555555555555,Coffee|Mineral_Water|Rice|Tea
+TX00529,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.14484126984126983,Coffee|Rice|Tea
+TX00543,TR_Istanbul,Global popularity,0,0,0.0,0,0.11904761904761904,Bread|Mineral_Water|Rice
+TX00543,TR_Istanbul,Market popularity,0,0,0.0,0,0.125,Bread|Mineral_Water|Tea
+TX00543,TR_Istanbul,Market + basket,0,0,0.0,0,0.08712121212121213,Bread|Chicken|Tea
+TX00543,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.075,Bread|Chicken|Soup|Tea|Yogurt
+TX00528,TR_Istanbul,Global popularity,0,0.5,0.16666666666666666,0.2827324383928644,0.2861111111111111,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00528,TR_Istanbul,Market popularity,0,0.5,0.16666666666666666,0.25,0.25416666666666665,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00528,TR_Istanbul,Market + basket,0,0,0.0,0,0.2232142857142857,Bread|Rice|Tea
+TX00528,TR_Istanbul,Item cosine CF,0,0.25,0.08333333333333333,0.15773243839286438,0.24404761904761904,Coffee|Dates|Milk|Rice|Tea
+TX00559,TR_Istanbul,Global popularity,0.125,0.75,0.25,0.5029648767857288,0.44191919191919193,Bread|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00559,TR_Istanbul,Market popularity,0.25,0.875,0.2916666666666667,0.5952324383928644,0.5113636363636364,Bread|Cheese|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00559,TR_Istanbul,Market + basket,0.5,0.875,0.2916666666666667,0.6875,0.6363636363636364,Bread|Cheese|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00559,TR_Istanbul,Item cosine CF,0.125,0.75,0.25,0.519331095982161,0.48125,Bread|Cheese|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Tea
+TX00584,TR_Istanbul,Global popularity,0,0,0.0,0,0.07982456140350877,Bread|Mineral_Water|Rice
+TX00584,TR_Istanbul,Market popularity,0,0,0.0,0,0.07784320942215679,Bread|Mineral_Water|Tea
+TX00584,TR_Istanbul,Market + basket,0,0,0.0,0,0.06947657605552343,Bread|Mineral_Water|Rice|Tea
+TX00584,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.06810294968189705,Bread|Chicken|Dates|Rice|Sandwich|Soft_Drink
+TX00580,TR_Istanbul,Global popularity,0.2,0.6,0.19999999999999998,0.4261859507142915,0.3976190476190476,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00580,TR_Istanbul,Market popularity,0.4,0.6,0.19999999999999998,0.5,0.520952380952381,Bread|Chicken|Coffee|Mineral_Water|Rice|Tea
+TX00580,TR_Istanbul,Market + basket,0.4,0.4,0.13333333333333333,0.4,0.5181818181818182,Bread|Chicken|Coffee|Mineral_Water|Tea
+TX00580,TR_Istanbul,Item cosine CF,0,0.6,0.19999999999999998,0.352371901428583,0.33166666666666667,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Tea
+TX00472,TR_Istanbul,Global popularity,0,0.6,0.19999999999999998,0.3,0.29,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00472,TR_Istanbul,Market popularity,0.4,0.8,0.26666666666666666,0.6261859507142915,0.6,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00472,TR_Istanbul,Market + basket,0.2,0.8,0.26666666666666666,0.5523719014285831,0.49523809523809526,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00472,TR_Istanbul,Item cosine CF,0,0.8,0.26666666666666666,0.452371901428583,0.3619047619047619,Bread|Cheese|Chicken|Coffee|Milk|Rice|Tea
+TX00571,TR_Istanbul,Global popularity,0,0,0.0,0,0.14166666666666666,Bread|Mineral_Water|Rice
+TX00571,TR_Istanbul,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.5333333333333333,Bread|Chicken|Mineral_Water|Tea
+TX00571,TR_Istanbul,Market + basket,0.5,0.5,0.16666666666666666,0.5,0.5333333333333333,Bread|Coffee|Mineral_Water|Tea
+TX00571,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.14545454545454545,Bread|Cheese|Coffee|Dessert|Milk|Mineral_Water
+TX00522,TR_Istanbul,Global popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.16363636363636364,Bread|Chicken|Mineral_Water|Rice
+TX00522,TR_Istanbul,Market popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.23030303030303031,Bread|Chicken|Mineral_Water|Tea
+TX00522,TR_Istanbul,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4037037037037037,Bread|Coffee|Mineral_Water|Rice|Tea
+TX00522,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.1865079365079365,Cheese|Coffee|Rice|Soft_Drink|Tea
+TX00488,TR_Istanbul,Global popularity,0.42857142857142855,0.42857142857142855,0.14285714285714285,0.42857142857142855,0.4924603174603175,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00488,TR_Istanbul,Market popularity,0,0.42857142857142855,0.14285714285714285,0.25169421530613073,0.24114774114774115,Bread|Chicken|Coffee|Mineral_Water|Rice|Tea
+TX00488,TR_Istanbul,Market + basket,0,0.42857142857142855,0.14285714285714285,0.2703984658163389,0.27199189699189696,Bread|Chicken|Coffee|Mineral_Water|Rice|Tea
+TX00488,TR_Istanbul,Item cosine CF,0,0.2857142857142857,0.09523809523809523,0.16156139336735106,0.23253968253968255,Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00535,TR_Istanbul,Global popularity,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.2047930283224401,Bread|Chicken|Mineral_Water|Rice
+TX00535,TR_Istanbul,Market popularity,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.14923747276688454,Bread|Chicken|Mineral_Water|Tea
+TX00535,TR_Istanbul,Market + basket,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.20601851851851852,Bread|Chicken|Milk|Mineral_Water|Tea
+TX00535,TR_Istanbul,Item cosine CF,0,0.3333333333333333,0.1111111111111111,0.2103099178571525,0.21082621082621084,Bread|Cheese|Milk|Mineral_Water|Tea
+TX00454,TR_Istanbul,Global popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.2916666666666667,Bread|Chicken|Mineral_Water|Rice
+TX00454,TR_Istanbul,Market popularity,0,0.5,0.16666666666666666,0.25,0.19999999999999998,Bread|Chicken|Mineral_Water|Tea
+TX00454,TR_Istanbul,Market + basket,0,0.5,0.16666666666666666,0.25,0.21666666666666667,Bread|Chicken|Mineral_Water|Tea
+TX00454,TR_Istanbul,Item cosine CF,0,0.5,0.16666666666666666,0.31546487678572877,0.3333333333333333,Cheese|Dates|Dessert|Milk|Mineral_Water|Tea
+TX00462,TR_Istanbul,Global popularity,0.6666666666666666,1,0.3333333333333333,0.8769765845238192,0.8333333333333334,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00462,TR_Istanbul,Market popularity,0,1,0.3333333333333333,0.5,0.3333333333333333,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00462,TR_Istanbul,Market + basket,0,0.6666666666666666,0.2222222222222222,0.420619835714305,0.4166666666666667,Bread|Chicken|Coffee|Rice|Tea
+TX00462,TR_Istanbul,Item cosine CF,0.6666666666666666,0.6666666666666666,0.2222222222222222,0.6666666666666666,0.7037037037037037,Chicken|Coffee|Dessert|Milk|Rice|Tea
+TX00518,TR_Istanbul,Global popularity,0.25,0.25,0.08333333333333333,0.25,0.3111888111888112,Bread|Chicken|Mineral_Water|Rice
+TX00518,TR_Istanbul,Market popularity,0,0,0.0,0,0.1262987012987013,Bread|Mineral_Water|Tea
+TX00518,TR_Istanbul,Market + basket,0,0,0.0,0,0.11488095238095238,Bread|Chicken|Coffee|Tea
+TX00518,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.11006944444444444,Bread|Chicken|Coffee|Tea
+TX00452,TR_Istanbul,Global popularity,0,0,0.0,0,0.1607142857142857,Bread|Mineral_Water|Rice
+TX00452,TR_Istanbul,Market popularity,0,0,0.0,0,0.19642857142857142,Bread|Mineral_Water|Tea
+TX00452,TR_Istanbul,Market + basket,0,0.5,0.16666666666666666,0.25,0.25,Bread|Chicken|Rice|Tea
+TX00452,TR_Istanbul,Item cosine CF,0,0.5,0.16666666666666666,0.31546487678572877,0.375,Bread|Cheese|Rice|Soft_Drink|Tea|Yogurt
+TX00500,TR_Istanbul,Global popularity,0.8,0.8,0.26666666666666666,0.8,0.8153846153846154,Bread|Chicken|Coffee|Mineral_Water|Rice|Soft_Drink|Tea
+TX00500,TR_Istanbul,Market popularity,0,0.8,0.26666666666666666,0.504743802857166,0.42857142857142855,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00500,TR_Istanbul,Market + basket,0,0.8,0.26666666666666666,0.4785578521428745,0.3952380952380952,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00500,TR_Istanbul,Item cosine CF,0.2,0.6,0.19999999999999998,0.4,0.3841269841269841,Bread|Cheese|Chicken|Coffee|Rice|Soft_Drink|Tea
+TX00459,TR_Istanbul,Global popularity,0,0,0.0,0,0.13055555555555556,Bread|Mineral_Water|Rice
+TX00459,TR_Istanbul,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.4074074074074074,Bread|Chicken|Mineral_Water|Tea
+TX00459,TR_Istanbul,Market + basket,0,0.3333333333333333,0.1111111111111111,0.16666666666666666,0.17777777777777778,Bread|Chicken|Coffee|Rice|Tea
+TX00459,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.09761904761904762,Bread|Cheese|Coffee|Rice|Soft_Drink
+TX00502,TR_Istanbul,Global popularity,0.25,0.5,0.16666666666666666,0.375,0.37777777777777777,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00502,TR_Istanbul,Market popularity,0,0,0.0,0,0.16666666666666666,Bread|Mineral_Water|Tea
+TX00502,TR_Istanbul,Market + basket,0.25,0.5,0.16666666666666666,0.4077324383928644,0.4166666666666667,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00502,TR_Istanbul,Item cosine CF,0.5,0.5,0.16666666666666666,0.5,0.5364583333333334,Bread|Cheese|Chicken|Coffee|Dessert|Milk|Rice|Soft_Drink|Tea
+TX00565,TR_Istanbul,Global popularity,0.42857142857142855,0.8571428571428571,0.2857142857142857,0.6802656438775593,0.6428571428571429,Bread|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00565,TR_Istanbul,Market popularity,0.42857142857142855,0.7142857142857143,0.2380952380952381,0.5901328219387797,0.6037414965986394,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00565,TR_Istanbul,Market + basket,0.2857142857142857,0.7142857142857143,0.2380952380952381,0.5,0.48214285714285715,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00565,TR_Istanbul,Item cosine CF,0,0.5714285714285714,0.19047619047619047,0.30441853622449394,0.29444444444444445,Bread|Cheese|Chicken|Coffee|Dates|Milk|Rice|Tea
+TX00451,TR_Istanbul,Global popularity,0,0,0.0,0,0.18333333333333335,Bread|Mineral_Water|Rice
+TX00451,TR_Istanbul,Market popularity,0.5,0.5,0.16666666666666666,0.5,0.6,Bread|Chicken|Mineral_Water|Tea
+TX00451,TR_Istanbul,Market + basket,0.5,1,0.3333333333333333,0.75,0.6666666666666666,Bread|Coffee|Mineral_Water|Rice|Tea
+TX00451,TR_Istanbul,Item cosine CF,0,0.5,0.16666666666666666,0.25,0.29166666666666663,Bread|Coffee|Milk|Rice|Sandwich
+TX00587,TR_Istanbul,Global popularity,0.3333333333333333,0.8333333333333334,0.2777777777777778,0.6269765845238192,0.5707070707070707,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00587,TR_Istanbul,Market popularity,0.16666666666666666,0.8333333333333334,0.2777777777777778,0.5872865023809717,0.5138888888888888,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00587,TR_Istanbul,Market + basket,0.16666666666666666,0.8333333333333334,0.2777777777777778,0.5872865023809717,0.5185185185185185,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00587,TR_Istanbul,Item cosine CF,0.3333333333333333,0.6666666666666666,0.2222222222222222,0.5436432511904858,0.5694444444444444,Bread|Cheese|Chicken|Coffee|Milk|Rice|Tea
+TX00532,TR_Istanbul,Global popularity,0.5,1,0.3333333333333333,0.8154648767857288,0.75,Bread|Chicken|Mineral_Water|Rice|Soft_Drink|Tea
+TX00532,TR_Istanbul,Market popularity,0.25,1,0.3333333333333333,0.7231973151785931,0.625,Bread|Chicken|Coffee|Mineral_Water|Rice|Tea
+TX00532,TR_Istanbul,Market + basket,0.25,1,0.3333333333333333,0.6904648767857288,0.5833333333333334,Bread|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00532,TR_Istanbul,Item cosine CF,0.75,0.75,0.25,0.75,0.8,Bread|Chicken|Coffee|Milk|Rice|Tea
+TX00551,TR_Istanbul,Global popularity,0.5,0.5,0.16666666666666666,0.5,0.5263157894736842,Bread|Chicken|Mineral_Water|Rice
+TX00551,TR_Istanbul,Market popularity,0,0,0.0,0,0.12631578947368421,Bread|Mineral_Water|Tea
+TX00551,TR_Istanbul,Market + basket,0,0,0.0,0,0.0875,Cheese|Chicken|Coffee|Mineral_Water|Tea
+TX00551,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.07500000000000001,Cheese|Chicken|Coffee|Dessert|Mineral_Water|Pasta
+TX00467,TR_Istanbul,Global popularity,0.42857142857142855,0.8571428571428571,0.2857142857142857,0.6428571428571429,0.5816326530612245,Bread|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00467,TR_Istanbul,Market popularity,0,0.7142857142857143,0.2380952380952381,0.3945513581632736,0.33163265306122447,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00467,TR_Istanbul,Market + basket,0,0.7142857142857143,0.2380952380952381,0.3945513581632736,0.32448979591836735,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00467,TR_Istanbul,Item cosine CF,0,0.5714285714285714,0.19047619047619047,0.3231227867347021,0.3018707482993197,Bread|Cheese|Chicken|Coffee|Dates|Milk|Rice|Tea
+TX00482,TR_Istanbul,Global popularity,0.5,1,0.3333333333333333,0.8154648767857288,0.75,Bread|Chicken|Mineral_Water|Rice
+TX00482,TR_Istanbul,Market popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.375,Bread|Chicken|Mineral_Water|Tea
+TX00482,TR_Istanbul,Market + basket,0,0.5,0.16666666666666666,0.25,0.29166666666666663,Chicken|Coffee|Rice|Tea
+TX00482,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.17142857142857143,Cheese|Chicken|Coffee|Dessert|Tea
+TX00474,TR_Istanbul,Global popularity,0,0.16666666666666666,0.05555555555555555,0.08333333333333333,0.17472527472527472,Bread|Chicken|Mineral_Water|Rice
+TX00474,TR_Istanbul,Market popularity,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.39206349206349206,Bread|Chicken|Mineral_Water|Rice|Tea
+TX00474,TR_Istanbul,Market + basket,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.3915343915343915,Bread|Chicken|Coffee|Mineral_Water|Tea
+TX00474,TR_Istanbul,Item cosine CF,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.3333333333333333,0.392003367003367,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Tea
+TX00592,TR_Istanbul,Global popularity,0.2857142857142857,0.8571428571428571,0.2857142857142857,0.6462455734694043,0.5857142857142857,Bread|Chicken|Coffee|Dessert|Milk|Mineral_Water|Rice|Soft_Drink|Tea
+TX00592,TR_Istanbul,Market popularity,0.14285714285714285,0.7142857142857143,0.2380952380952381,0.5033884306122615,0.4772727272727273,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00592,TR_Istanbul,Market + basket,0.14285714285714285,0.7142857142857143,0.2380952380952381,0.5033884306122615,0.4801587301587302,Bread|Cheese|Chicken|Coffee|Milk|Mineral_Water|Rice|Tea
+TX00592,TR_Istanbul,Item cosine CF,0.5714285714285714,0.5714285714285714,0.19047619047619047,0.5714285714285714,0.6488095238095238,Bread|Cheese|Chicken|Coffee|Milk|Rice|Tea
+TX00569,TR_Istanbul,Global popularity,0,0.5,0.16666666666666666,0.25,0.19298245614035087,Bread|Chicken|Mineral_Water|Rice
+TX00569,TR_Istanbul,Market popularity,0,0.5,0.16666666666666666,0.31546487678572877,0.2763157894736842,Bread|Chicken|Mineral_Water|Tea
+TX00569,TR_Istanbul,Market + basket,0,0,0.0,0,0.1513157894736842,Cheese|Coffee|Mineral_Water|Rice|Tea
+TX00569,TR_Istanbul,Item cosine CF,0,0,0.0,0,0.07045454545454546,Cheese|Coffee|Mineral_Water|Pasta|Tea

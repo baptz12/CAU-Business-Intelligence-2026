@@ -1,0 +1,9 @@
+# Expert recommendation application
+
+The 1 December course material explains user-based, item-based and expertise-aware recommendation. The present basket model uses market-conditioned co-purchases. It has no individual users, ratings, review text, verified activity, or evidence of domain competence. It does not estimate expertise.
+
+A feasible future study would define one product domain such as specialty coffee. With consent and suitable permissions, collect time-stamped user–item purchases, explicit ratings or informative reviews, item categories and (where relevant) verifiable reviewer activity. Distinguish experience depth, contribution quality and demonstrated predictive reliability from raw purchase counts. Document how those measures are audited and updated. Keep taste similarity, reliability/trust and domain expertise separately interpretable. Protect reviewers' identities and give shoppers control over suggestions.
+
+Fit a conventional collaborative filter and an expertise-weighted variant on the same earlier time window. Estimate expertise from the training portion only. Tune the blend weight lambda using a later validation window, then freeze it and compare popularity, conventional CF and the expert model on a still later test window. Vary lambda, remove the expertise component, and compare individual expertise signals. Report Recall@K, NDCG@K, catalog coverage and group-level errors, including cold-start users. If evidence is sparse, fall back to a conventional rule or the tested popularity baseline. A difference in offline accuracy would still need a real service test to establish user value.
+
+This proposal is unimplemented because the supplied workbook cannot support these measurements. It is an answer to the project application questions on pp. 37–40 of the new lecture, not a claim of expert-system results.
