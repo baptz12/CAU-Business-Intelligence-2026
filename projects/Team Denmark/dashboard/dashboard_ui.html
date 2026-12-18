@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Steam review monitor</title>
+<link rel="icon" href="data:,">
+<style>
+/* Light, neutral, one accent. Text colours meet 4.5:1 on white (#6e6e73 is 5.1:1, #0066cc is 5.6:1).
+   Series colours #2a78d6, #eb6834, #1baf7a passed the dataviz skill's validate_palette.js (light, on #ffffff);
+   #1baf7a is under 3:1, so every chart has a legend and a table. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --fill: #f5f5f7;
+  --track: #ebebf0;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --line: #e5e5ea;
+  --line-strong: #d2d2d7;
+  --accent: #0066cc;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+h1, h2, h3, h4, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+/* Header */
+header.top { border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 18px; }
+h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.top-row p { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.refresh-wrap { display: inline-flex; align-items: center; gap: 8px; }
+.btn {
+  height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: #fff; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--fill); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background: #0055b3; }
+.refresh-status { font-size: 12px; color: var(--ink-2); max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Add-game panel */
+.add-panel {
+  border-top: 1px solid var(--line); background: var(--fill); padding: 16px 0;
+}
+.add-form {
+  display: flex; align-items: flex-end; gap: 12px 16px; flex-wrap: wrap;
+}
+.add-form label {
+  display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2);
+}
+.add-form input, .add-form select {
+  height: 32px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: #fff; font-size: 13px; color: var(--ink);
+}
+.add-form select { padding-right: 30px; }
+.add-form input[name="appid"] { width: 130px; font-variant-numeric: tabular-nums; }
+.add-form input[name="name"] { width: 190px; }
+.add-form input[type="date"] { width: 140px; }
+.add-hint { font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.add-err { font-size: 12px; color: #b3261e; margin-top: 8px; }
+
+/* Segmented control */
+.seg { display: inline-flex; background: var(--track); border-radius: 9px; padding: 2px; gap: 2px; flex-wrap: wrap; }
+.seg button {
+  border: 0; background: transparent; min-height: 28px; padding: 0 14px; border-radius: 7px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
+
+/* Context and controls */
+.context { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding: 24px 0 0; }
+.context p { color: var(--ink-2); max-width: 640px; }
+.controls { display: flex; gap: 16px; flex-wrap: wrap; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
+select {
+  appearance: none; -webkit-appearance: none;
+  height: 32px; padding: 0 30px 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236e6e73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; font-size: 13px; color: var(--ink); cursor: pointer;
+}
+
+/* Week header */
+.week { padding: 28px 0 8px; }
+.week-nav { display: flex; align-items: center; gap: 12px; }
+.week-title { min-width: 0; }
+h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
+.week-title p { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.icon {
+  flex: none; width: 32px; height: 32px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; cursor: pointer;
+}
+.icon:hover:not(:disabled) { background: var(--fill); }
+.icon:disabled { opacity: 0.35; cursor: default; }
+.events { margin: 12px 0 0 88px; color: var(--ink-2); font-size: 13px; }
+.events span { display: block; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 32px; margin: 24px 0 0; }
+.stats div { border-top: 1px solid var(--line); padding-top: 12px; }
+.stats dt { font-size: 13px; color: var(--ink-2); }
+.stats dd { margin: 2px 0 2px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.stats p { font-size: 13px; color: var(--ink-2); }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; padding: 32px 0 8px; }
+.side { border-left: 1px solid var(--line); padding-left: 32px; }
+.block + .block { margin-top: 40px; }
+h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.note { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+.chart { position: relative; margin-top: 12px; min-height: 120px; }
+.chart svg { display: block; overflow: visible; }
+.chart svg:focus-visible { outline-offset: 4px; }
+body.busy main { opacity: 0.6; }
+@media (prefers-reduced-motion: no-preference) { main { transition: opacity 0.15s; } }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 12px 0 0; font-size: 13px; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg, .key { flex: none; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-2); padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data th.num { text-align: right; }
+.data .nowrap { white-space: nowrap; }
+.data tbody tr { cursor: pointer; }
+.data tbody tr:hover { background: var(--fill); }
+.data tbody tr.is-selected { background: var(--fill); }
+.data tbody tr.is-selected .topic-name { font-weight: 600; }
+.data.static tbody tr { cursor: default; }
+.data.static tbody tr:hover { background: transparent; }
+.topic-cell { display: flex; gap: 8px; align-items: flex-start; }
+.topic-cell .key { margin-top: 8px; }
+.topic-name { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font-size: 13px; }
+.topic-team { display: block; color: var(--ink-2); font-size: 12px; }
+
+/* Alerts */
+.guide { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+.group { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 28px 0 0; }
+.empty { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
+.item { border-top: 1px solid var(--line); padding: 16px 0; margin-top: 16px; }
+.group + .item { margin-top: 8px; }
+.item.is-selected { border-top-color: var(--ink); }
+.item-head { display: flex; gap: 10px; align-items: flex-start; }
+.rank {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong);
+  display: grid; place-items: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.item-head > div { flex: 1; min-width: 0; }
+h4 { font-size: 15px; font-weight: 600; }
+.item-meta { color: var(--ink-2); font-size: 12px; margin-top: 1px; }
+.item-nums { font-size: 13px; margin-top: 8px; }
+.link { border: 0; background: none; padding: 4px 0; min-height: 28px; color: var(--accent); font-size: 13px; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.reviews-cap { color: var(--ink-2); font-size: 12px; margin-top: 12px; }
+.review { margin: 10px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); }
+.review-meta { color: var(--ink-2); font-size: 12px; }
+.review-text { font-size: 13px; margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+.review-text.clamped { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.loading-line { color: var(--ink-2); font-size: 12px; margin-top: 12px; }
+
+/* Details at the bottom */
+.more { padding: 40px 0 48px; }
+.more details { border-top: 1px solid var(--line); padding: 14px 0; }
+.more details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.more details > div { margin-top: 12px; max-width: 860px; }
+.more details p { font-size: 13px; margin-top: 8px; }
+.flagged { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+.flagged summary { font-size: 13px; color: var(--ink-2); }
+.error { margin-top: 20px; padding: 12px 14px; border: 1px solid #dc3c3d; border-radius: 8px; color: #b3261e; font-size: 13px; }
+
+/* Tooltip */
+.tip {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 300px;
+  background: #fff; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 8px 10px; font-size: 12px;
+}
+.tip-title { color: var(--ink-2); margin-bottom: 4px; }
+.tip-row { display: flex; align-items: center; gap: 6px; }
+.tip-row strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+.tip-row span { color: var(--ink-2); }
+.tip-note { color: var(--ink-2); margin-top: 4px; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .side { order: -1; border-left: 0; padding-left: 0; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 20px; }
+  h2 { font-size: 20px; }
+  .events { margin-left: 0; }
+  .stats dd { font-size: 24px; }
+  .opt { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>Steam review monitor</h1>
+      <p>Weekly complaint topics for the community manager</p>
+    </div>
+    <div class="top-actions">
+      <div class="refresh-wrap">
+        <span class="refresh-status" id="refreshStatus" aria-live="polite"></span>
+        <button type="button" class="btn" id="refreshBtn">Fetch &amp; process</button>
+        <button type="button" class="btn" id="toggleAddBtn" aria-expanded="false">+ Add game</button>
+      </div>
+      <div class="seg" id="gamePicker" role="group" aria-label="Game"></div>
+    </div>
+  </div>
+  <div class="add-panel" id="addPanel" hidden>
+    <div class="wrap">
+      <form class="add-form" id="addGameForm">
+        <label>Steam App ID
+          <input type="text" name="appid" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 1091500" required>
+        </label>
+        <label>Game name (optional)
+          <input type="text" name="name" placeholder="Auto-detected from Steam">
+        </label>
+        <label>Lookback window
+          <select name="days">
+            <option value="28">Last 4 weeks</option>
+            <option value="56">Last 8 weeks</option>
+            <option value="84" selected>Last 12 weeks</option>
+            <option value="112">Last 16 weeks</option>
+          </select>
+        </label>
+        <label>Week 0 date (optional)
+          <input type="date" name="update_date">
+        </label>
+        <button type="submit" class="btn btn-primary" id="addSubmitBtn">Add &amp; fetch</button>
+        <button type="button" class="btn" id="addCancelBtn">Cancel</button>
+      </form>
+      <p class="add-hint">Enter the numeric ID from the Steam store URL (store.steampowered.com/app/<strong>1091500</strong>/...). Reviews are labelled with the No Man's Sky codebook, which has not been checked against other games.</p>
+      <p class="add-err" id="addError" hidden></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section class="context">
+    <p id="contextLine">Loading the team's outputs.</p>
+    <div class="controls">
+      <label id="windowField" hidden>Update window <select id="windowSelect"></select></label>
+      <label>Weighting <select id="weightingSelect"></select></label>
+    </div>
+  </section>
+
+  <section class="week" aria-labelledby="weekTitle">
+    <div class="week-nav">
+      <button type="button" class="icon" id="prevWeek" aria-label="Previous week">
+        <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1L1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="icon" id="nextWeek" aria-label="Next week">
+        <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="week-title">
+        <h2 id="weekTitle">&nbsp;</h2>
+        <p id="weekSub"></p>
+      </div>
+    </div>
+    <p id="weekEvents" class="events"></p>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <div class="layout">
+    <div id="charts">
+      <section class="block">
+        <h3>Negative share by week</h3>
+        <p class="note">Share of all reviews that do not recommend the game. Vertical lines are updates. Click a week to open it.</p>
+        <div class="chart" id="negChart"></div>
+      </section>
+      <section class="block">
+        <h3>Complaint share by topic</h3>
+        <p class="note" id="topicNote"></p>
+        <ul class="legend" id="topicLegend"></ul>
+        <div class="chart" id="topicChart"></div>
+      </section>
+      <section class="block">
+        <h3>All topics this week</h3>
+        <p class="note">Select a topic to chart it and read its reviews.</p>
+        <div class="table-wrap"><table class="data" id="topicTable"></table></div>
+      </section>
+    </div>
+
+    <aside class="side" aria-labelledby="alertsTitle">
+      <h3 id="alertsTitle">Alerts this week</h3>
+      <p class="guide">Escalate when the top reviews describe a bug or a crash. Answer in public when players are angry about a decision. Keep watching when a topic only follows the overall mood or rests on few reviews.</p>
+      <div id="alertList"></div>
+    </aside>
+  </div>
+
+  <section class="more">
+    <details><summary>How far to trust the topic labels</summary><div id="qualityBody"></div></details>
+    <details><summary>Weekly numbers as a table</summary><div class="table-wrap" id="weeklyTable"></div></details>
+    <details><summary>About the data</summary><div id="notes"></div></details>
+  </section>
+</main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<script>
+"use strict";
+// Series colours in fixed order; colour follows the topic, not its rank.
+const COLORS = ["#2a78d6", "#eb6834", "#1baf7a"];
+const C = { ink: "#1d1d1f", ink2: "#6e6e73", grid: "#ededf0", axis: "#c7c7cc", band: "#efeff3", base: "#3a3a3c", major: "#8e8e93", patch: "#d1d1d6" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const NS = "http://www.w3.org/2000/svg";
+const DAY_MS = 864e5;
+const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
+const pct = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+const dec = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
+const ymd = iso => iso.split("-").map(Number);
+const dateShort = iso => { const [, m, d] = ymd(iso); return `${d} ${MONTHS[m - 1]}`; };
+const dateLong = iso => { const [y, m, d] = ymd(iso); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const addDays = (iso, n) => new Date(Date.parse(iso) + n * DAY_MS).toISOString().slice(0, 10);
+const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+// Build DOM with textContent only; data never goes through innerHTML.
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+function sv(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) e.setAttribute(k, v);
+  return e;
+}
+function svText(x, y, text, attrs) {
+  const t = sv("text", { x, y, "font-size": 11, fill: C.ink2, "font-family": FONT, ...attrs });
+  t.textContent = text;
+  return t;
+}
+function lineKey(color) {
+  const s = sv("svg", { width: 16, height: 8, class: "key", "aria-hidden": "true" });
+  s.append(sv("line", { x1: 1, y1: 4, x2: 15, y2: 4, stroke: color, "stroke-width": 2, "stroke-linecap": "round" }));
+  return s;
+}
+const measure = (() => {
+  const ctx = document.createElement("canvas").getContext("2d");
+  return (text, size = 12) => { ctx.font = `${size}px ${FONT}`; return ctx.measureText(text).width; };
+})();
+
+const state = {
+  meta: null, game: null, window: null, weighting: "none", series: null, idx: 0,
+  slots: [null, null, null], selected: null, token: 0, request: 0, pollTimer: null,
+};
+const game = () => state.meta.games[state.game];
+const topicInfo = name => game().topics.find(t => t.name === name);
+const current = () => state.series.weeks[state.idx];
+const shareAt = (t, i) => state.series.topics[t].share[i];
+const countAt = (t, i) => state.series.topics[t].n[i];
+function alertsAt(i) {
+  const w = state.series.weeks[i];
+  return w ? state.series.alerts.filter(a => a.week === w.week).sort((a, b) => a.rank - b.rank) : [];
+}
+
+async function getJSON(url, opts) {
+  const res = await fetch(url, opts);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+  return body;
+}
+function showError(e) {
+  $("error").hidden = false;
+  $("error").textContent = `Could not load the data (${e.message}). Check that dashboard.py is still running, then reload the page.`;
+}
+
+function renderGamePicker() {
+  const keys = state.meta.game_order || Object.keys(state.meta.games);
+  $("gamePicker").replaceChildren(...keys.map(k => {
+    const g = state.meta.games[k];
+    return el("button", {
+      type: "button",
+      "data-game": k,
+      "aria-pressed": String(k === state.game),
+      onclick: () => { if (k !== state.game) setGame(k); },
+    }, g.name);
+  }));
+}
+
+// The case-study games use frozen data (pipeline.py); only games added by App ID are fetched.
+function isFrozen() {
+  return Boolean(state.meta && state.game && !game().custom);
+}
+
+function syncRefreshButton() {
+  const btn = $("refreshBtn");
+  btn.disabled = isFrozen();
+  btn.textContent = "Fetch & process";
+  btn.title = isFrozen() ? "Case-study data is frozen. Only games added by App ID are fetched." : "";
+  $("refreshStatus").textContent = isFrozen() ? "Case-study data is frozen" : "";
+}
+
+function setRefreshUI(status) {
+  const btn = $("refreshBtn");
+  const addBtn = $("addSubmitBtn");
+  const label = $("refreshStatus");
+  const busy = Boolean(status.running);
+  btn.disabled = busy || isFrozen();
+  if (addBtn) addBtn.disabled = busy;
+  btn.textContent = busy ? "Processing..." : "Fetch & process";
+  if (status.error) {
+    label.textContent = `Error: ${status.error}`;
+  } else if (busy) {
+    label.textContent = status.step || "Working...";
+  } else if (isFrozen()) {
+    label.textContent = "Case-study data is frozen";
+  } else if (status.finished_at) {
+    label.textContent = status.step || "Up to date";
+  } else {
+    label.textContent = "";
+  }
+}
+
+function pollRefreshStatus(reloadWhenDone) {
+  clearTimeout(state.pollTimer);
+  state.pollTimer = setTimeout(async () => {
+    try {
+      const status = await getJSON("/api/refresh/status");
+      setRefreshUI(status);
+      if (status.running) {
+        pollRefreshStatus(true);
+      } else if (reloadWhenDone && !status.error) {
+        state.meta = await getJSON("/api/meta");
+        renderGamePicker();
+        if (status.activate_game && state.meta.games[status.activate_game]) {
+          await setGame(status.activate_game);
+        } else {
+          await loadSeries(true);
+        }
+      }
+    } catch (e) {
+      syncRefreshButton();
+      $("refreshStatus").textContent = e.message;
+    }
+  }, 1500);
+}
+
+async function triggerRefresh() {
+  const btn = $("refreshBtn");
+  btn.disabled = true;
+  btn.textContent = "Starting...";
+  try {
+    const q = new URLSearchParams({ game: state.game || "all" });
+    const res = await fetch(`/api/refresh?${q}`, { method: "POST" });
+    const status = await res.json().catch(() => ({}));
+    if (!res.ok && res.status !== 409) throw new Error(status.error || `HTTP ${res.status}`);
+    setRefreshUI(status);
+    pollRefreshStatus(true);
+  } catch (e) {
+    syncRefreshButton();
+    $("refreshStatus").textContent = `Failed: ${e.message}`;
+  }
+}
+
+function toggleAddPanel(open) {
+  const panel = $("addPanel");
+  const show = open != null ? open : panel.hidden;
+  panel.hidden = !show;
+  $("toggleAddBtn").setAttribute("aria-expanded", String(show));
+  $("addError").hidden = true;
+  if (show) {
+    const input = $("addGameForm").querySelector('input[name="appid"]');
+    if (input) input.focus();
+  }
+}
+
+async function submitAddGame(ev) {
+  ev.preventDefault();
+  const form = ev.target;
+  const errBox = $("addError");
+  errBox.hidden = true;
+  const fd = new FormData(form);
+  const appid = String(fd.get("appid") || "").trim();
+  if (!/^\d+$/.test(appid)) {
+    errBox.textContent = "Please enter a numeric Steam App ID (for example 1091500).";
+    errBox.hidden = false;
+    return;
+  }
+  const payload = {
+    appid: Number(appid),
+    name: String(fd.get("name") || "").trim() || null,
+    days: Number(fd.get("days") || 84),
+    update_date: String(fd.get("update_date") || "").trim() || null,
+  };
+  $("addSubmitBtn").disabled = true;
+  $("refreshBtn").disabled = true;
+  $("refreshStatus").textContent = `Adding App ${appid}...`;
+  try {
+    const res = await fetch("/api/games", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok && res.status !== 409) throw new Error(body.error || `HTTP ${res.status}`);
+    const status = body.status || body;
+    toggleAddPanel(false);
+    form.reset();
+    setRefreshUI(status);
+    pollRefreshStatus(true);
+  } catch (e) {
+    $("addSubmitBtn").disabled = false;
+    syncRefreshButton();
+    errBox.textContent = e.message;
+    errBox.hidden = false;
+  }
+}
+
+async function init() {
+  $("refreshBtn").addEventListener("click", triggerRefresh);
+  $("toggleAddBtn").addEventListener("click", () => toggleAddPanel());
+  $("addCancelBtn").addEventListener("click", () => toggleAddPanel(false));
+  $("addGameForm").addEventListener("submit", submitAddGame);
+
+  try {
+    state.meta = await getJSON("/api/meta");
+  } catch (e) {
+    return showError(e);
+  }
+  getJSON("/api/refresh/status").then(s => {
+    setRefreshUI(s);
+    if (s.running) pollRefreshStatus(true);
+  }).catch(() => {});
+
+  $("weightingSelect").replaceChildren(...state.meta.weightings.map(w => el("option", { value: w.id }, w.label)));
+  $("windowSelect").addEventListener("change", e => {
+    state.window = e.target.value;
+    state.slots = [null, null, null];
+    state.selected = null;
+    loadSeries(false);
+  });
+  $("weightingSelect").addEventListener("change", e => { state.weighting = e.target.value; loadSeries(true); });
+  $("prevWeek").addEventListener("click", () => selectWeek(state.idx - 1));
+  $("nextWeek").addEventListener("click", () => selectWeek(state.idx + 1));
+  let timer;
+  new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (state.series && state.series.weeks.length) renderCharts(); }, 60);
+  }).observe($("charts"));
+
+  const firstKey = (state.meta.game_order && state.meta.game_order[0]) || "hd2";
+  await setGame(firstKey);
+}
+
+async function setGame(key) {
+  state.game = key;
+  renderGamePicker();
+  syncRefreshButton();
+  const g = game();
+  state.window = g.default_window;
+  state.slots = [null, null, null];
+  state.selected = null;
+  $("windowField").hidden = g.windows.length < 2;
+  $("windowSelect").replaceChildren(...g.windows.map(w => el("option", { value: w.id }, `${w.id}, ${dateLong(w.update_date)}`)));
+  $("windowSelect").value = state.window;
+  await loadSeries(false);
+}
+
+async function loadSeries(keepWeek) {
+  const keep = keepWeek && state.series && state.series.weeks.length ? current().week : null;
+  const request = ++state.request;
+  document.body.classList.add("busy");
+  let s;
+  try {
+    const q = new URLSearchParams({ game: state.game, window: state.window, weighting: state.weighting });
+    s = await getJSON(`/api/series?${q}`);
+  } catch (e) {
+    if (request === state.request) { document.body.classList.remove("busy"); showError(e); }
+    return;
+  }
+  if (request !== state.request) return;  // a newer choice is on its way
+  document.body.classList.remove("busy");
+  $("error").hidden = true;
+  state.series = s;
+  let i = keep != null ? s.weeks.findIndex(w => w.week === keep) : -1;
+  if (i < 0) i = s.weeks.findIndex(w => w.week === 0);  // open on the week of the update
+  if (i < 0) i = s.weeks.length - 1;
+  state.idx = i;
+  renderAll();
+}
+
+function selectWeek(i) {
+  if (!state.series || i < 0 || i >= state.series.weeks.length || i === state.idx) return;
+  state.idx = i;
+  renderAll();
+}
+
+function selectTopic(name) {
+  state.selected = state.selected === name ? null : name;
+  renderAll();
+  if (state.selected) {
+    const item = document.querySelector(`#alertList [data-topic="${CSS.escape(state.selected)}"]`);
+    if (item) item.scrollIntoView({ block: "nearest", behavior: smooth });
+  }
+}
+
+// Up to three topics on the chart: the selected one, then this week's alerts, then the largest shares.
+// A topic that stays keeps its slot, so it keeps its colour from week to week.
+function assignSlots() {
+  const i = state.idx;
+  const bySize = game().topics.map(t => t.name).filter(n => shareAt(n, i) != null)
+    .sort((a, b) => shareAt(b, i) - shareAt(a, i));
+  const want = [...new Set([state.selected, ...alertsAt(i).map(a => a.topic), ...bySize].filter(Boolean))].slice(0, 3);
+  const slots = state.slots.map(t => want.includes(t) ? t : null);
+  for (const t of want) if (!slots.includes(t)) slots[slots.indexOf(null)] = t;
+  state.slots = slots;
+}
+
+function renderAll() {
+  if (!state.series.weeks.length) {
+    $("contextLine").textContent = "This window has no full weeks of reviews.";
+    return;
+  }
+  assignSlots();
+  renderContext();
+  renderWeek();
+  renderCharts();
+  renderTopicTable();
+  renderAlerts();
+  renderQuality();
+  renderWeeklyTable();
+  renderNotes();
+}
+
+function renderContext() {
+  const g = game(), w = state.series.window;
+  const anchor = w.reference
+    ? `${g.role} (App ID ${g.appid}). No update was chosen, so week 0 starts on a reference date, ${dateLong(w.update_date)}. `
+    : `${g.role} (App ID ${g.appid}): ${w.event} on ${dateLong(w.update_date)}. Week 0 starts that day. `;
+  $("contextLine").textContent = anchor +
+    `${fmt(w.reviews)} reviews from ${dateLong(w.start)} to ${dateLong(addDays(w.end, -1))}.`;
+  $("topicNote").textContent = "Negative reviews with the topic, as a share of reviews with topic labels" +
+    (state.weighting === "none" ? "." : `, ${state.meta.weightings.find(x => x.id === state.weighting).label.toLowerCase()}.`);
+}
+
+function renderWeek() {
+  const w = current(), i = state.idx, prev = state.series.weeks[i - 1];
+  const n = state.series.weeks.length;
+  $("weekTitle").textContent = `Week of ${dateLong(w.start)}`;
+  const ref = state.series.window.reference;
+  const day = ref ? "reference date" : "update day", event = ref ? "reference date" : "update";
+  const where = w.week === 0 ? `week 0, starts on the ${day}`
+    : w.week > 0 ? `week ${w.week} after the ${event}` : `${plural(-w.week, "week", "weeks")} before the ${event}`;
+  $("weekSub").textContent = `${dateShort(w.start)} to ${dateLong(addDays(w.end, -1))}, ${where}`;
+  $("prevWeek").disabled = i === 0;
+  $("nextWeek").disabled = i === n - 1;
+
+  const lines = [];
+  if (w.updates.length) lines.push("Updates: " + w.updates.map(u => `${u.title} on ${dateShort(u.date)}`).join(", "));
+  if (w.posts.length) lines.push("Steam posts: " + w.posts.map(p => `${p.title} (${dateShort(p.date)})`).join("; "));
+  if (!lines.length) lines.push("No updates or Steam posts this week.");
+  $("weekEvents").replaceChildren(...lines.map(t => el("span", {}, t)));
+
+  const alerts = alertsAt(i), out = alerts.filter(a => a.stands_out).length;
+  const stat = (label, value, foot) => el("div", {}, el("dt", {}, label), el("dd", {}, value), el("p", {}, foot));
+  $("stats").replaceChildren(
+    stat("Reviews", fmt(w.reviews), `${fmt(w.labelled)} in English or Chinese, with topics`),
+    stat("Negative share", pct(w.negative_share), prev ? `Week before: ${pct(prev.negative_share)}` : "First full week of the window"),
+    stat("Alerts", fmt(alerts.length), alerts.length ? `${fmt(out)} stand out from the overall mood` : "No topic passed the alert rule"),
+  );
+}
+
+/* ---------- Charts ---------- */
+
+function xScale(width, left, right) {
+  const weeks = state.series.weeks;
+  const t0 = Date.parse(weeks[0].start), t1 = Date.parse(weeks[weeks.length - 1].end);
+  const f = t => left + (t - t0) / (t1 - t0) * (width - left - right);
+  return {
+    t0, t1, at: iso => f(Date.parse(iso)),
+    mid: i => f(Date.parse(weeks[i].start) + 3.5 * DAY_MS),
+    band: i => [f(Date.parse(weeks[i].start)), f(Date.parse(weeks[i].end))],
+    index: px => {
+      for (let i = 0; i < weeks.length; i++) { const [a, b] = [f(Date.parse(weeks[i].start)), f(Date.parse(weeks[i].end))]; if (px >= a && px < b) return i; }
+      return px < left ? 0 : weeks.length - 1;
+    },
+  };
+}
+
+function niceScale(maxV) {
+  const target = Math.max(maxV * 1.08, 0.01);
+  for (const step of [0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25]) {
+    const n = Math.ceil(target / step);
+    if (n <= 5) return { max: n * step, step };
+  }
+  return { max: 1, step: 0.25 };
+}
+
+// Shared furniture: selected-week band, grid, y labels, update lines, x axis.
+function furniture(svg, X, y, ys, W, L, R, T, B, H, labelUpdates) {
+  const [b0, b1] = X.band(state.idx);
+  svg.append(sv("rect", { x: b0, y: T, width: b1 - b0, height: H - B - T, fill: C.band }));
+  const digits = ys.step < 0.01 ? 1 : 0;
+  for (let v = 0; v <= ys.max + 1e-9; v += ys.step) {
+    svg.append(sv("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: C.grid, "stroke-width": 1, "shape-rendering": "crispEdges" }));
+    svg.append(svText(L - 8, y(v) + 4, pct(v, digits), { "text-anchor": "end", "font-variant-numeric": "tabular-nums" }));
+  }
+  let lastEnd = -Infinity;
+  for (const m of state.series.markers) {
+    const t = Date.parse(m.date);
+    if (t < X.t0 || t > X.t1) continue;
+    const x = Math.round(X.at(m.date)) + 0.5;
+    svg.append(sv("line", { x1: x, x2: x, y1: labelUpdates && m.major ? T - 18 : T, y2: H - B, stroke: m.major ? C.major : C.patch, "stroke-width": 1 }));
+    if (labelUpdates && m.major) {
+      const w = measure(m.label, 11);
+      if (x + 4 > lastEnd + 6 && x + 4 + w < W) {
+        svg.append(svText(x + 4, T - 10, m.label, { fill: C.ink }));
+        lastEnd = x + 4 + w;
+      }
+    }
+  }
+  svg.append(sv("line", { x1: L, x2: W - R, y1: H - B + 0.5, y2: H - B + 0.5, stroke: C.axis, "stroke-width": 1 }));
+  const weeks = state.series.weeks;
+  const perWeek = (X.band(0)[1] - X.band(0)[0]);
+  const step = Math.max(1, Math.ceil(58 / perWeek));
+  weeks.forEach((w, i) => {
+    if (((w.week % step) + step) % step !== 0) return;
+    const x = X.band(i)[0];
+    svg.append(sv("line", { x1: x, x2: x, y1: H - B, y2: H - B + 4, stroke: C.axis }));
+    const label = dateShort(w.start), lw = measure(label, 11);
+    const cx = Math.min(Math.max(x, L + lw / 2), W - R - lw / 2);
+    svg.append(svText(cx, H - B + 17, label, { "text-anchor": "middle", "font-variant-numeric": "tabular-nums" }));
+  });
+}
+
+function pathFor(values, X, y) {
+  let d = "", open = false;
+  values.forEach((v, i) => {
+    if (v == null) { open = false; return; }
+    d += `${open ? "L" : "M"}${X.mid(i).toFixed(1)},${y(v).toFixed(1)}`;
+    open = true;
+  });
+  return d;
+}
+
+function dot(svg, x, y, color) {
+  svg.append(sv("circle", { cx: x, cy: y, r: 4, fill: color, stroke: "#fff", "stroke-width": 2 }));
+}
+
+// Crosshair that snaps to the nearest week; click or arrow keys change the selected week.
+function hover(svg, X, W, L, R, T, B, H, tipFor) {
+  const cross = sv("line", { y1: T, y2: H - B, stroke: C.major, "stroke-width": 1, visibility: "hidden", "pointer-events": "none" });
+  svg.append(cross);
+  const hit = sv("rect", { x: L, y: 0, width: W - L - R, height: H - B, fill: "transparent", style: "cursor:pointer" });
+  svg.append(hit);
+  const tip = $("tip");
+  const at = ev => X.index(ev.clientX - svg.getBoundingClientRect().left);
+  hit.addEventListener("pointermove", ev => {
+    const i = at(ev), x = Math.round(X.mid(i)) + 0.5;
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren(...tipFor(i).filter(Boolean));
+    tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    let left = ev.clientX + 14, top = ev.clientY + 14;
+    if (left + r.width > innerWidth - 8) left = ev.clientX - r.width - 14;
+    if (top + r.height > innerHeight - 8) top = ev.clientY - r.height - 14;
+    tip.style.left = Math.max(8, left) + "px";
+    tip.style.top = Math.max(8, top) + "px";
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; });
+  hit.addEventListener("click", ev => { tip.hidden = true; selectWeek(at(ev)); });
+  svg.setAttribute("tabindex", "0");
+  svg.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); selectWeek(state.idx - 1); }
+    if (ev.key === "ArrowRight") { ev.preventDefault(); selectWeek(state.idx + 1); }
+  });
+}
+
+function tipRow(value, label, color) {
+  return el("div", { class: "tip-row" }, color ? lineKey(color) : null, el("strong", {}, value), el("span", {}, label));
+}
+
+function renderCharts() {
+  const focused = document.activeElement && document.activeElement.closest(".chart");
+  const focusId = focused ? focused.id : null;
+  const right = renderTopicChart();  // the top chart takes the same right margin, so the weeks line up
+  renderNegChart(right);
+  if (focusId) { const s = $(focusId).querySelector("svg"); if (s) s.focus({ preventScroll: true }); }
+}
+
+function renderNegChart(R) {
+  const box = $("negChart"), weeks = state.series.weeks, i = state.idx;
+  const W = Math.max(280, box.clientWidth), H = 236, L = 44, T = 36, B = 28;
+  const X = xScale(W, L, R);
+  const ys = niceScale(Math.max(...weeks.map(w => w.negative_share ?? 0)));
+  const y = v => (H - B) - v / ys.max * (H - B - T);
+  const w = weeks[i];
+  const svg = sv("svg", { width: W, height: H, role: "img",
+    "aria-label": `Negative share by week. Selected week of ${dateLong(w.start)}: ${pct(w.negative_share)}. Arrow keys change the week.` });
+  furniture(svg, X, y, ys, W, L, R, T, B, H, true);
+  svg.append(sv("path", { d: pathFor(weeks.map(x => x.negative_share), X, y), fill: "none", stroke: C.base, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  if (w.negative_share != null) {
+    const cx = X.mid(i), cy = y(w.negative_share);
+    dot(svg, cx, cy, C.base);
+    const label = pct(w.negative_share), lw = measure(label, 12);
+    const right = cx + 8 + lw < W - R;
+    svg.append(svText(right ? cx + 8 : cx - 8, Math.max(T + 10, cy - 8), label,
+      { "text-anchor": right ? "start" : "end", fill: C.ink, "font-size": 12, "font-weight": 600 }));
+  }
+  hover(svg, X, W, L, R, T, B, H, k => {
+    const wk = weeks[k], a = alertsAt(k);
+    return [
+      el("div", { class: "tip-title" }, `Week of ${dateLong(wk.start)}`),
+      tipRow(pct(wk.negative_share), "negative"),
+      tipRow(fmt(wk.reviews), "reviews"),
+      wk.updates.length ? el("div", { class: "tip-note" }, "Updates: " + wk.updates.map(u => u.title).join(", ")) : null,
+      a.length ? el("div", { class: "tip-note" }, `${plural(a.length, "alert", "alerts")}: ` +
+        a.slice(0, 3).map(x => topicInfo(x.topic).label).join(", ") + (a.length > 3 ? ` and ${a.length - 3} more` : "")) : null,
+    ];
+  });
+  box.replaceChildren(svg);
+}
+
+function renderTopicChart() {
+  const box = $("topicChart"), weeks = state.series.weeks, i = state.idx;
+  const shown = state.slots.map((t, k) => t && { t, color: COLORS[k], info: topicInfo(t), values: state.series.topics[t].share }).filter(Boolean);
+  const W = Math.max(280, box.clientWidth), H = 252, L = 44, T = 26, B = 28;
+  const vals = shown.flatMap(s => s.values).filter(v => v != null);
+  const ys = niceScale(vals.length ? Math.max(...vals) : 0.05);
+  const y = v => (H - B) - v / ys.max * (H - B - T);
+
+  // Direct labels at the line ends when there is room and they do not collide; the legend always stays.
+  let R = 12, direct = false;
+  if (W >= 640 && shown.length) {
+    const ends = shown.map(s => { let k = s.values.length - 1; while (k >= 0 && s.values[k] == null) k--; return k < 0 ? null : y(s.values[k]); });
+    const widest = Math.max(...shown.map(s => measure(s.info.label, 12)));
+    const sorted = ends.filter(v => v != null).sort((a, b) => a - b);
+    const apart = sorted.every((v, k) => k === 0 || v - sorted[k - 1] >= 15);
+    if (apart && widest + 18 <= Math.min(200, W * 0.28)) { R = widest + 18; direct = true; }
+  }
+  const X = xScale(W, L, R);
+  const svg = sv("svg", { width: W, height: H, role: "img",
+    "aria-label": `Complaint share by week for ${shown.map(s => s.info.label).join(", ")}. Week of ${dateLong(weeks[i].start)}: ` +
+      shown.map(s => `${s.info.label} ${pct(s.values[i])}`).join(", ") + ". Arrow keys change the week." });
+  furniture(svg, X, y, ys, W, L, R, T, B, H, false);
+
+  // Weeks with an alert, as small dots above the plot.
+  svg.append(svText(L - 8, 13, "Alerts", { "text-anchor": "end" }));
+  weeks.forEach((w, k) => { if (alertsAt(k).length) svg.append(sv("circle", { cx: X.mid(k), cy: 9, r: 3.5, fill: C.ink })); });
+
+  for (const s of shown) {
+    svg.append(sv("path", { d: pathFor(s.values, X, y), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  }
+  for (const s of shown) if (s.values[i] != null) dot(svg, X.mid(i), y(s.values[i]), s.color);
+  if (direct) {
+    for (const s of shown) {
+      let k = s.values.length - 1;
+      while (k >= 0 && s.values[k] == null) k--;
+      if (k < 0) continue;
+      if (k !== i) dot(svg, X.mid(k), y(s.values[k]), s.color);
+      svg.append(svText(X.mid(k) + 9, y(s.values[k]) + 4, s.info.label, { fill: C.ink, "font-size": 12 }));
+    }
+  }
+  hover(svg, X, W, L, R, T, B, H, k => [
+    el("div", { class: "tip-title" }, `Week of ${dateLong(weeks[k].start)}`),
+    ...shown.map(s => tipRow(pct(s.values[k]), `${s.info.label} (${plural(countAt(s.t, k), "review", "reviews")})`, s.color)),
+    alertsAt(k).length ? el("div", { class: "tip-note" }, `${plural(alertsAt(k).length, "alert", "alerts")} this week`) : null,
+  ]);
+  box.replaceChildren(svg);
+
+  const alertKey = sv("svg", { width: 8, height: 8, class: "key", "aria-hidden": "true" });
+  alertKey.append(sv("circle", { cx: 4, cy: 4, r: 3.5, fill: C.ink }));
+  $("topicLegend").replaceChildren(
+    ...shown.map(s => el("li", {}, lineKey(s.color), s.info.label)),
+    el("li", {}, alertKey, "Week with an alert"),
+  );
+  return R;
+}
+
+/* ---------- Topic table ---------- */
+
+function renderTopicTable() {
+  const i = state.idx, hasEval = Boolean(game().quality && game().quality.available !== false);
+  const ranks = new Map(alertsAt(i).map(a => [a.topic, a.rank]));
+  const rows = game().topics.map(t => ({ t, share: shareAt(t.name, i), prev: i > 0 ? shareAt(t.name, i - 1) : null, n: countAt(t.name, i) }))
+    .sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
+  const head = el("thead", {}, el("tr", {},
+    el("th", {}, "Topic"), el("th", { class: "num" }, "Alert"), el("th", { class: "num" }, "This week"), el("th", { class: "num opt" }, "Week before"),
+    el("th", { class: "num" }, "Negative reviews"),
+    hasEval ? el("th", { class: "num opt" }, "Label precision") : null));
+  const body = el("tbody", {}, rows.map(r => {
+    const slot = state.slots.indexOf(r.t.name);
+    const name = el("button", { type: "button", class: "topic-name", "aria-pressed": String(state.selected === r.t.name) }, r.t.label);
+    const tr = el("tr", { class: state.selected === r.t.name ? "is-selected" : null, onclick: () => selectTopic(r.t.name) },
+      el("td", {}, el("div", { class: "topic-cell" },
+        slot >= 0 ? lineKey(COLORS[slot]) : el("span", { class: "key", style: "width:16px" }),
+        el("div", {}, name, el("span", { class: "topic-team" }, r.t.team)))),
+      el("td", { class: "num" }, ranks.has(r.t.name) ? `#${ranks.get(r.t.name)}` : ""),
+      el("td", { class: "num" }, pct(r.share)),
+      el("td", { class: "num opt" }, pct(r.prev)),
+      el("td", { class: "num" }, fmt(r.n)),
+      hasEval ? el("td", { class: "num opt" }, dec(r.t.precision)) : null);
+    return tr;
+  }));
+  $("topicTable").replaceChildren(head, body);
+}
+
+/* ---------- Alerts and reviews ---------- */
+
+function renderAlerts() {
+  const token = ++state.token, i = state.idx, list = $("alertList");
+  const alerts = alertsAt(i);
+  const standing = alerts.filter(a => a.stands_out), mood = alerts.filter(a => !a.stands_out);
+  const items = [];
+  if (state.selected && !alerts.some(a => a.topic === state.selected)) items.push(topicItem(state.selected, true, true, token));
+  if (!alerts.length) {
+    items.push(el("p", { class: "empty" }, "No topic passed the alert rule this week."));
+    const top = game().topics.map(t => t.name).filter(n => n !== state.selected && shareAt(n, i) != null)
+      .sort((a, b) => shareAt(b, i) - shareAt(a, i)).slice(0, 3);
+    if (top.length) items.push(el("h4", { class: "group" }, "Largest complaint topics"));
+    top.forEach((n, k) => items.push(topicItem(n, k === 0 && !state.selected, false, token)));
+  }
+  standing.forEach(a => items.push(alertItem(a, true, token)));
+  if (mood.length) {
+    // Topics that only rode the overall negativity rank lower (alert_rule.py); they sit behind a disclosure.
+    const open = !standing.length || mood.some(a => a.topic === state.selected);
+    items.push(el("details", { class: "flagged", open },
+      el("summary", {}, `${fmt(mood.length)} ${standing.length ? "more" : ""} flagged, following the overall mood`.replace("  ", " ")),
+      mood.map(a => alertItem(a, a.topic === state.selected, token))));
+  }
+  list.replaceChildren(...items);
+}
+
+function itemShell(name, rank, meta, numbers, open, token, closable) {
+  const info = topicInfo(name);
+  const reviews = el("div", { class: "reviews" });
+  const art = el("article", { class: "item" + (state.selected === name ? " is-selected" : ""), "data-topic": name },
+    el("div", { class: "item-head" },
+      rank != null ? el("span", { class: "rank", "aria-label": `Rank ${rank}` }, String(rank)) : null,
+      el("div", {}, el("h4", {}, info.label), el("p", { class: "item-meta" }, meta)),
+      closable ? el("button", { type: "button", class: "link", onclick: () => selectTopic(name) }, "Close") : null),
+    el("p", { class: "item-nums" }, ...numbers),
+    reviews);
+  if (open) loadReviews(reviews, name, 2, 0, token);
+  else {
+    const btn = el("button", { type: "button", class: "link", onclick: () => { btn.remove(); loadReviews(reviews, name, 3, 0, token); } }, "Show reviews");
+    reviews.append(btn);
+  }
+  return art;
+}
+
+function alertItem(a, open, token) {
+  const info = topicInfo(a.topic);
+  const weighted = state.weighting === "none" ? "" : " (weighted)";
+  const precNote = info.precision != null ? ` Label precision ${dec(info.precision)}.` : "";
+  return itemShell(a.topic, a.rank, `${info.team} · ${a.stands_out ? "stands out" : "follows the overall mood"}`, [
+    el("strong", {}, pct(a.complaint_share)),
+    ` of labelled reviews${weighted}, against ${pct(a.history_share)} on average in the weeks before (${dec(a.ratio, 1)} times). `,
+    `${plural(a.negative_with_topic, "negative review", "negative reviews")}.${precNote}`,
+  ], open, token, false);
+}
+
+function topicItem(name, open, closable, token) {
+  const info = topicInfo(name), i = state.idx;
+  const weighted = state.weighting === "none" ? "" : " (weighted)";
+  const prev = i > 0 ? `, ${pct(shareAt(name, i - 1))} the week before` : "";
+  const precNote = info.precision != null ? ` Label precision ${dec(info.precision)}.` : "";
+  return itemShell(name, null, `${info.team} · no alert`, [
+    el("strong", {}, pct(shareAt(name, i))), ` of labelled reviews${weighted}${prev}. `,
+    `${plural(countAt(name, i), "negative review", "negative reviews")}.${precNote}`,
+  ], open, token, closable);
+}
+
+async function loadReviews(box, topic, limit, offset, token) {
+  const w = current();
+  const q = new URLSearchParams({ game: state.game, window: state.window, week: w.week, topic, limit, offset });
+  const status = el("p", { class: "loading-line" }, "Loading reviews");
+  box.append(status);
+  let data;
+  try {
+    data = await getJSON(`/api/reviews?${q}`);
+  } catch (e) {
+    status.textContent = `Could not load reviews (${e.message}).`;
+    return;
+  }
+  if (token !== state.token) return;
+  status.remove();
+  if (offset === 0) {
+    box.append(el("p", { class: "reviews-cap" }, data.total
+      ? `Most helpful of ${plural(data.total, "negative review", "negative reviews")} with this topic`
+      : "No negative reviews with this topic this week."));
+  }
+  data.items.forEach(r => box.append(reviewCard(r)));
+  const shown = offset + data.items.length;
+  if (shown < data.total) {
+    const more = el("button", { type: "button", class: "link", onclick: () => { more.remove(); loadReviews(box, topic, 5, shown, token); } }, "More reviews");
+    box.append(more);
+  }
+}
+
+function reviewCard(r) {
+  const meta = [plural(r.helpful, "helpful vote", "helpful votes"), `${fmt(Math.round(r.playtime_h ?? 0))} h played`, r.language, dateShort(r.date)];
+  if (r.edited_later) meta.push("edited later");
+  const text = (r.text || "").trim();
+  const p = el("p", { class: "review-text" }, text || "(No text)");
+  const card = el("blockquote", { class: "review" }, el("p", { class: "review-meta" }, meta.join(" · ")),
+    r.also.length ? el("p", { class: "review-meta" }, "Also tagged: " + r.also.join(", ")) : null, p);
+  if (text.length > 320 || text.split("\n").length > 5) {
+    p.classList.add("clamped");
+    const btn = el("button", { type: "button", class: "link", "aria-expanded": "false", onclick: () => {
+      const open = !p.classList.toggle("clamped");
+      btn.textContent = open ? "Show less" : "Show all";
+      btn.setAttribute("aria-expanded", String(open));
+    } }, "Show all");
+    card.append(btn);
+  }
+  return card;
+}
+
+/* ---------- Details at the bottom ---------- */
+
+function renderQuality() {
+  const g = game(), q = g.quality, w = state.series.window;
+  if (q && q.available === false) {
+    $("qualityBody").replaceChildren(
+      el("p", {}, `${g.name} was added dynamically by Steam App ID (${g.appid}), so there is no hand-labelled validation sample for it yet.`),
+      el("p", {}, `English and Simplified Chinese negative reviews (${pct(w.labelled / Math.max(1, w.reviews), 0)} of reviews in this window) are labelled with the No Man's Sky keyword codebook (topics.py, label_reviews.py). Its topics were not checked against hand labels for this game, so read them as rough.`),
+    );
+    return;
+  }
+  const any = q.complaint_any_topic || {}, base = q.complaint_negative_baseline || {};
+  const rows = g.topics.map(t => el("tr", {},
+    el("td", {}, t.label), el("td", {}, t.team), el("td", { class: "num" }, fmt(t.hand)),
+    el("td", { class: "num" }, dec(t.precision)), el("td", { class: "num" }, dec(t.recall))));
+  $("qualityBody").replaceChildren(
+    el("p", {}, `The keyword topics were checked against ${fmt(q.hand_labelled)} hand-labelled reviews from ${g.hand_labels_from}. ` +
+      `On the ${fmt(q.keyword_reviews)} English and Chinese reviews among them, precision is ${dec(q.precision)} and recall ${dec(q.recall)}. ` +
+      `Reviews in other languages get no topics: ${pct(1 - w.labelled / w.reviews, 0)} of the reviews in this window.`),
+    el("p", {}, `Counting a review as a complaint when it has any topic gives precision ${dec(any.precision)} and recall ${dec(any.recall)}, ` +
+      `against ${dec(base.precision)} and ${dec(base.recall)} for the thumbs-down alone. ` +
+      `Two labellers agreed on complaint or not with kappa ${dec(q.complaint_kappa)} on ${fmt(q.agreement_reviews)} reviews.`),
+    el("div", { class: "table-wrap" }, el("table", { class: "data static" },
+      el("thead", {}, el("tr", {}, el("th", {}, "Topic"), el("th", {}, "Team"), el("th", { class: "num" }, "Hand labels"),
+        el("th", { class: "num" }, "Precision"), el("th", { class: "num" }, "Recall"))),
+      el("tbody", {}, rows))),
+    el("p", {}, "Source: outputs/" + state.game + "_label_eval.json and _label_eval_topics.csv (evaluate_labels.py)."),
+  );
+}
+
+function renderWeeklyTable() {
+  const s = state.series;
+  const shown = state.slots.filter(Boolean);
+  const head = el("thead", {}, el("tr", {}, el("th", {}, "Week of"), el("th", { class: "num" }, "Week"),
+    el("th", { class: "num" }, "Reviews"), el("th", { class: "num" }, "Negative share"),
+    ...shown.map(t => el("th", { class: "num" }, topicInfo(t).label)), el("th", {}, "Alerts")));
+  const body = el("tbody", {}, s.weeks.map((w, i) => el("tr", { class: i === state.idx ? "is-selected" : null },
+    el("td", { class: "nowrap" }, dateLong(w.start)), el("td", { class: "num" }, String(w.week)), el("td", { class: "num" }, fmt(w.reviews)),
+    el("td", { class: "num" }, pct(w.negative_share)),
+    ...shown.map(t => el("td", { class: "num" }, pct(s.topics[t].share[i]))),
+    el("td", {}, alertsAt(i).map(a => topicInfo(a.topic).label).join(", ")))));
+  $("weeklyTable").replaceChildren(el("table", { class: "data static" }, head, body));
+}
+
+function renderNotes() {
+  const g = game(), s = state.series, r = state.meta.rule;
+  const partialReviews = s.partial.reduce((n, p) => n + p.reviews, 0);
+  const partial = s.partial.length
+    ? ` ${plural(s.partial.length, "partial week", "partial weeks")} at the edge of the window (${plural(partialReviews, "review", "reviews")}) ${s.partial.length === 1 ? "is" : "are"} left out, as in the alert rule.`
+    : "";
+  $("notes").replaceChildren(
+    el("p", {}, `Reviews were pulled from Steam on ${g.collected ? dateLong(g.collected) : "the latest run"}. ` +
+      (g.custom ? `"Fetch & process" pulls the reviews written since then.` : `This case-study data is frozen, so the report, the backtest and the monitor use the same reviews. "+ Add game" tracks another Steam App ID.`)),
+    el("p", {}, `Weeks are 7-day bins counted from the ${s.window.reference ? "reference date" : "update day"} (weekly_topics.py).${partial}`),
+    el("p", {}, `Alert rule (alert_rule.py): a topic is flagged when its complaint share is at least ${r.ratio} times its mean over up to ${r.history} earlier full weeks, ` +
+      `at least ${Math.round(r.min_rise * 100)} points above that mean, and carried by at least ${r.min_count} negative reviews. ` +
+      `It stands out when its share of the negative reviews also grew at least ${r.stand_out} times. Rank 1 is the complaint to pass on first.`),
+    el("p", {}, "Helpful votes were counted on the pull date, so older reviews had more time to collect them. " +
+      "Steam returns each review as last edited. 'Edited later' marks reviews changed more than a day after they were written."),
+    el("p", {}, "Data from the Steam Web API, by Valve. Not endorsed by Valve. Reviewer Steam IDs were dropped at collection."),
+  );
+}
+
+init();
+</script>
+</body>
+</html>
