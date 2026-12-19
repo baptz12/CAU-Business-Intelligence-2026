@@ -1,0 +1,10 @@
+pandas
+numpy
+scipy
+requests
+scikit-learn
+matplotlib
+seaborn
+jupyter
+python-dotenv
+anthropic
